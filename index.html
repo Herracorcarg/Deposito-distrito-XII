@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Depósito Distrito XII</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --primary: #0f172a;
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #64748b;
+      --danger: #dc2626;
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.4;
+      padding-bottom: 40px;
+    }
+
+    /* BLOQUEO POR CLAVE */
+    .lock-screen {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(160deg, #0f172a 0%, #1e293b 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 200;
+    }
+
+    .lock-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 400px;
+      border-radius: 12px;
+      padding: 26px 24px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+      border: 1px solid #cbd5e1;
+    }
+
+    .lock-card h2 {
+      font-size: 1.25rem;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .lock-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .lock-card label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+
+    .password-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .password-wrap input {
+      width: 100%;
+      padding: 11px 44px 11px 12px;
+      border: 1px solid #94a3b8;
+      border-radius: var(--radius);
+      font-size: 0.96rem;
+    }
+
+    .eye-btn {
+      position: absolute;
+      right: 6px;
+      background: transparent;
+      border: none;
+      color: #334155;
+      width: 34px;
+      height: 34px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .eye-btn:hover { background: #f1f5f9; color: var(--primary); }
+
+    .lock-error {
+      color: var(--danger);
+      font-size: 0.84rem;
+      font-weight: 600;
+      min-height: 20px;
+      margin-bottom: 8px;
+    }
+
+    body.locked header,
+    body.locked main,
+    body.locked #formModal {
+      display: none !important;
+    }
+
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 16px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    header h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: var(--radius);
+      border: 1px solid transparent;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+      white-space: nowrap;
+    }
+
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    .btn-outline { background: #fff; color: var(--text); border-color: var(--border); }
+    .btn-outline:hover { background: #f8fafc; }
+
+    .btn-word { background: #0f766e; color: #fff; }
+    .btn-word:hover { background: #115e59; }
+
+    .btn-danger { background: #fee2e2; color: var(--danger); border-color: #fecaca; }
+    .btn-danger:hover { background: #fecaca; }
+
+    .btn-sm { padding: 7px 10px; font-size: 0.8rem; }
+
+    .container {
+      max-width: 1280px;
+      margin: 20px auto;
+      padding: 0 18px;
+    }
+
+    .storage-status {
+      font-size: 0.82rem;
+      color: #334155;
+      background: #e2e8f0;
+      border: 1px solid #cbd5e1;
+      border-radius: var(--radius);
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar {
+      background: var(--surface);
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .search-box { flex: 1; min-width: 260px; }
+    .search-box input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 0.94rem;
+    }
+
+    .filter-group { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .filter-btn {
+      padding: 8px 13px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .grid-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 10px;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: #e0e7ff;
+      color: #1e40af;
+    }
+    .badge.moto { background: #fef3c7; color: #92400e; }
+    .badge.anexo { background: #dcfce7; color: #166534; }
+    .badge.nota { background: #f3e8ff; color: #6b21a8; }
+
+    .card-title { font-size: 1.05rem; font-weight: 700; color: var(--primary); }
+
+    .card-meta {
+      font-size: 0.86rem;
+      color: #334155;
+      display: grid;
+      gap: 5px;
+    }
+    .card-meta strong { color: var(--primary); }
+
+    .card-actions {
+      display: flex;
+      gap: 6px;
+      padding-top: 10px;
+      border-top: 1px solid #e2e8f0;
+      flex-wrap: wrap;
+    }
+    .card-actions .btn { flex: 1; min-width: 72px; }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      padding: 44px 20px;
+      border-radius: var(--radius);
+      color: var(--muted);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      z-index: 100;
+      overflow-y: auto;
+      padding: 24px 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 1060px;
+      border-radius: var(--radius);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+      margin-bottom: 32px;
+    }
+
+    .modal-header {
+      background: var(--primary);
+      color: #fff;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .modal-header h2 { font-size: 1.08rem; }
+
+    .modal-body { padding: 18px; max-height: 76vh; overflow-y: auto; }
+
+    .modal-footer {
+      padding: 12px 20px;
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .form-tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      padding: 10px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      border-radius: var(--radius);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      color: #334155;
+    }
+    .tab-btn.active {
+      background: #eff6ff;
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .section-title {
+      background: #e2e8f0;
+      color: var(--primary);
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      text-align: center;
+      padding: 6px;
+      margin: 14px 0 8px;
+      border: 1px solid #94a3b8;
+      letter-spacing: 0.5px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .field { display: flex; flex-direction: column; gap: 3px; }
+    .field label { font-size: 0.72rem; font-weight: 700; color: #334155; text-transform: uppercase; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 7px 9px;
+      border: 1px solid #94a3b8;
+      border-radius: 4px;
+      font-size: 0.86rem;
+      background: #fff;
+    }
+
+    .table-wrap { width: 100%; overflow-x: auto; margin-bottom: 10px; }
+
+    table.planilla { width: 100%; border-collapse: collapse; font-size: 0.76rem; }
+    table.planilla th, table.planilla td {
+      border: 1px solid #64748b;
+      padding: 4px 6px;
+      text-align: left;
+      vertical-align: middle;
+    }
+    table.planilla th {
+      background: #f1f5f9;
+      font-weight: 700;
+      text-align: center;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+    }
+    table.planilla td input[type="text"] {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-size: 0.76rem;
+      padding: 2px;
+      outline: none;
+    }
+    table.planilla td.chk { text-align: center; width: 28px; }
+
+    .cols-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 8px; }
+    .cols-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 8px; }
+
+    .nota-box { border: 1px solid #94a3b8; padding: 18px; background: #fff; font-size: 0.9rem; line-height: 1.65; }
+    .nota-inline { border: none; border-bottom: 1px solid #334155; padding: 1px 4px; font-size: 0.88rem; outline: none; }
+
+    #printArea { display: none; }
+
+    @page {
+      size: A4;
+      margin: 10mm;
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; color: #000; }
+      header, .container, .modal-backdrop, .lock-screen { display: none !important; }
+      #printArea { display: block !important; width: 100%; font-size: 11px; color: #000; }
+    }
+  </style>
+</head>
+<body class="locked">
+
+  <!-- PANTALLA DE ACCESO -->
+  <div id="lockScreen" class="lock-screen">
+    <form class="lock-card" onsubmit="unlockApp(event)">
+      <h2>Depósito Distrito XII</h2>
+      <p>Ingresá la clave de acceso para habilitar el sistema.</p>
+      <label for="accessKeyInput">Clave</label>
+      <div class="password-wrap">
+        <input type="password" id="accessKeyInput" autocomplete="current-password" placeholder="Ingresá la clave" required />
+        <button type="button" class="eye-btn" id="toggleKeyBtn" onclick="toggleKeyVisibility()" aria-label="Mostrar u ocultar clave" title="Mostrar/ocultar clave">
+          <svg id="eyeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+        </button>
+      </div>
+      <div id="lockError" class="lock-error"></div>
+      <button type="submit" class="btn btn-primary" style="width:100%;">Ingresar</button>
+    </form>
+  </div>
+
+  <header>
+    <div class="header-inner">
+      <h1>Depósito Distrito XII</h1>
+      <div class="header-actions">
+        <button class="btn btn-outline" onclick="focusList()">Ver Cargados (<span id="countBadge">0</span>)</button>
+        <button class="btn btn-outline" onclick="exportBackupJson()">Respaldar (.json)</button>
+        <button class="btn btn-outline" onclick="document.getElementById('importFile').click()">Importar</button>
+        <input type="file" id="importFile" accept=".json,application/json" style="display:none;" onchange="importBackupJson(event)" />
+        <button class="btn btn-primary" onclick="openNewModal()">+ Agregar Vehículo</button>
+        <button class="btn btn-outline" onclick="lockApp()">Bloquear</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="listSection">
+    <div class="storage-status" id="storageStatus">
+      <span>Guardado automático activo en este equipo (persiste al cerrar).</span>
+      <span id="lastSavedLabel">Sin cambios recientes</span>
+    </div>
+
+    <div class="toolbar">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Buscar por patente/dominio, motor, chasis, marca, modelo o sumario..." oninput="renderList()" />
+      </div>
+      <div class="filter-group">
+        <button class="filter-btn active" onclick="setFilter('todos', this)">Todos</button>
+        <button class="filter-btn" onclick="setFilter('auto', this)">Automotores</button>
+        <button class="filter-btn" onclick="setFilter('moto', this)">Motovehículos</button>
+        <button class="filter-btn" onclick="setFilter('anexo', this)">Anexo A</button>
+        <button class="filter-btn" onclick="setFilter('nota', this)">Nota Cuadro</button>
+      </div>
+    </div>
+
+    <div id="vehicleList" class="grid-list"></div>
+  </main>
+
+  <div id="formModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle">Cargar Nuevo Registro</h2>
+        <button class="btn btn-sm btn-outline" onclick="closeModal()">Cerrar</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-tabs" id="formTabs">
+          <button type="button" class="tab-btn active" onclick="switchFormType('auto')">Inventario Automotor (2026)</button>
+          <button type="button" class="tab-btn" onclick="switchFormType('moto')">Inventario Motovehículo (2026)</button>
+          <button type="button" class="tab-btn" onclick="switchFormType('anexo')">Anexo "A" 2026</button>
+          <button type="button" class="tab-btn" onclick="switchFormType('nota')">Nota Ingreso Cuadro</button>
+        </div>
+        <form id="dynamicForm"></form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" onclick="closeModal()">Cancelar</button>
+        <button type="button" class="btn btn-primary" onclick="saveRecord()">Guardar Registro</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="printArea"></div>
+
+  <script>
+    const ACCESS_KEY = 'policiacba';
+    const SESSION_AUTH_KEY = 'deposito_distrito_xii_auth_v1';
+    const STORAGE_KEY = 'deposito_distrito_xii_v1';
+    const BACKUP_KEY = 'deposito_distrito_xii_backup_v1';
+    const SEED_DONE_KEY = 'deposito_distrito_xii_seed_done_v1';
+
+    function setEyeIcon(isVisible) {
+      const icon = document.getElementById('eyeIcon');
+      if (!icon) return;
+      icon.innerHTML = isVisible
+        ? '<path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a21.77 21.77 0 0 1 5.06-5.94"></path><path d="M9.9 4.24A10.94 10.94 0 0 1 12 4c7 0 11 8 11 8a21.8 21.8 0 0 1-2.16 3.19"></path><line x1="1" y1="1" x2="23" y2="23"></line>'
+        : '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>';
+    }
+
+    function toggleKeyVisibility() {
+      const input = document.getElementById('accessKeyInput');
+      const nextVisible = input.type === 'password';
+      input.type = nextVisible ? 'text' : 'password';
+      setEyeIcon(nextVisible);
+      input.focus();
+    }
+
+    function resetKeyInput() {
+      const input = document.getElementById('accessKeyInput');
+      input.type = 'password';
+      input.value = '';
+      setEyeIcon(false);
+    }
+
+    function unlockApp(event) {
+      event.preventDefault();
+      const input = document.getElementById('accessKeyInput');
+      const err = document.getElementById('lockError');
+      if (input.value === ACCESS_KEY) {
+        try { window.sessionStorage.setItem(SESSION_AUTH_KEY, '1'); } catch (_) {}
+        err.textContent = '';
+        resetKeyInput();
+        document.body.classList.remove('locked');
+        document.getElementById('lockScreen').style.display = 'none';
+      } else {
+        err.textContent = 'Clave incorrecta. Intentá nuevamente.';
+        input.select();
+      }
+    }
+
+    function lockApp() {
+      try { window.sessionStorage.removeItem(SESSION_AUTH_KEY); } catch (_) {}
+      closeModal();
+      document.body.classList.add('locked');
+      document.getElementById('lockError').textContent = '';
+      const lockEl = document.getElementById('lockScreen');
+      lockEl.style.display = 'flex';
+      resetKeyInput();
+      document.getElementById('accessKeyInput').focus();
+    }
+
+    (function initAuthState() {
+      let authed = false;
+      try { authed = window.sessionStorage.getItem(SESSION_AUTH_KEY) === '1'; } catch (_) {}
+      if (authed) {
+        document.body.classList.remove('locked');
+        document.getElementById('lockScreen').style.display = 'none';
+      } else {
+        document.getElementById('accessKeyInput').focus();
+      }
+    })();
+
+    const SAMPLE_RECORDS = [
+      {
+        id: 'seed_auto_1',
+        type: 'auto',
+        createdAt: '2026-12-10T10:00:00.000Z',
+        data: {
+          vehiculo_tipo: 'Sedán 4P', marca: 'Toyota', modelo: 'Corolla XEI', dominio: 'AC418KL',
+          motor: '2ZR-F884920', chasis: '9BRBL3HE5J019284', color: 'Gris Plata',
+          estado_general: 'Bueno', marcha_remolcado: 'Remolcado', sumario: 'SUM-1240/26',
+          unidad_judicial: 'U.J. N° 12', causa: 'Averiguación ilícito',
+          am1_bateria: 'SI', am1_bateria_cant: '1', am1_alternador: 'SI', am1_alternador_cant: '1',
+          ai1_llave_de_contacto: 'NO', ai1_llave_de_contacto_cant: '0',
+          otras_novedades: 'Sin llave de encendido. Neumático delantero derecho desinflado.'
+        }
+      },
+      {
+        id: 'seed_moto_1',
+        type: 'moto',
+        createdAt: '2026-12-15T14:30:00.000Z',
+        data: {
+          vehiculo_tipo: 'MOTOCICLETA', marca: 'Honda', modelo: 'Wave 110S', dominio: 'A152MNP',
+          color: 'Rojo', marcha_remolcado: 'En marcha', motor: 'JA19E-772104',
+          bastidor: '9C2JA1900KR004512', estado_general: 'Regular', sumario: 'SUM-1288/26',
+          causa: 'Infracción contravencional', magistrado: 'Juzgado Faltas 2ª Nom.',
+          mg1_rueda_delantera: 'SI', mg1_rueda_delantera_cant: '1', mg1_llave_de_contacto: 'SI', mg1_llave_de_contacto_cant: '1',
+          mg2_luz_trasera: 'NO', mg2_luz_trasera_cant: '0'
+        }
+      },
+      {
+        id: 'seed_anexo_1',
+        type: 'anexo',
+        createdAt: '2026-12-20T09:15:00.000Z',
+        data: {
+          unidad_judicial: 'U.J. N° 8', sumario: 'SUM-1305/26', fecha_documento: '20/12/2026',
+          sumariante: 'Of. Insp. Pérez', modelo: 'Renault Kangoo', dominio: 'AE902RT',
+          motor: 'K4M-991023', chasis: '8A1FC10B5JL55109', color: 'Blanco',
+          informe_tecnico: 'IT-441/26', revenido_quimico: 'Negativo',
+          resultado_obs: 'Numeración original sin adulteración', fecha_secuestro: '19/12/2026',
+          magistrado: 'Fiscalía Distrito II Turno 4', comisaria_traslada: 'Cría. 12ª',
+          observaciones: 'Ingresa con precinto de seguridad.'
+        }
+      },
+      {
+        id: 'seed_nota_1',
+        type: 'nota',
+        createdAt: '2026-12-28T11:00:00.000Z',
+        data: {
+          dia: '28', mes: 'Diciembre', sumario: 'SUM-1342/26', marca: 'Motomel',
+          modelo: 'Blitz 110', color: 'Negro', cuadro_nro: '8CML110A9P009812',
+          unidad_judicial: 'N° 12', ayudante_fiscal: 'Dr. Gómez'
+        }
+      }
+    ];
+
+    function cloneData(obj) { return JSON.parse(JSON.stringify(obj)); }
+
+    function readStorageArray(key) {
+      try {
+        const raw = window.localStorage.getItem(key);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) return parsed;
+        if (parsed && Array.isArray(parsed.records)) return parsed.records;
+      } catch (_) {}
+      return null;
+    }
+
+    function loadInitialRecords() {
+      const primary = readStorageArray(STORAGE_KEY);
+      if (primary !== null) return primary;
+
+      const backup = readStorageArray(BACKUP_KEY);
+      if (backup !== null) {
+        saveStorage(backup, false);
+        return backup;
+      }
+
+      const seedDone = window.localStorage.getItem(SEED_DONE_KEY) === '1';
+      if (seedDone) return [];
+
+      const initial = cloneData(SAMPLE_RECORDS);
+      saveStorage(initial, false);
+      try { window.localStorage.setItem(SEED_DONE_KEY, '1'); } catch (_) {}
+      return initial;
+    }
+
+    function saveStorage(list = records, updateLabel = true) {
+      const payload = JSON.stringify(list);
+      const stamp = new Date().toISOString();
+      const statusEl = document.getElementById('storageStatus');
+      const labelEl = document.getElementById('lastSavedLabel');
+
+      try {
+        window.localStorage.setItem(STORAGE_KEY, payload);
+        window.localStorage.setItem(BACKUP_KEY, JSON.stringify({ savedAt: stamp, records: list }));
+        window.localStorage.setItem(SEED_DONE_KEY, '1');
+        if (statusEl) {
+          statusEl.style.background = '#dcfce7';
+          statusEl.style.borderColor = '#86efac';
+        }
+        if (labelEl && updateLabel) {
+          labelEl.textContent = 'Guardado: ' + new Date().toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        }
+      } catch (err) {
+        if (statusEl) {
+          statusEl.style.background = '#fee2e2';
+          statusEl.style.borderColor = '#fca5a5';
+        }
+        if (labelEl) {
+          labelEl.textContent = 'Atención: no se pudo escribir en localStorage (usá Respaldar .json).';
+        }
+      }
+    }
+
+    let records = loadInitialRecords();
+    let currentFilter = 'todos';
+    let currentFormType = 'auto';
+    let editingId = null;
+
+    function exportBackupJson() {
+      const data = { app: 'Depósito Distrito XII', exportedAt: new Date().toISOString(), records };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Deposito_Distrito_XII_Respaldo_${new Date().toISOString().slice(0,10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      if (a.parentNode) a.parentNode.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function importBackupJson(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || ''));
+          const incoming = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.records) ? parsed.records : null);
+          if (!incoming) {
+            alert('El archivo JSON no tiene un formato válido.');
+            return;
+          }
+          const byId = new Map(records.map(r => [r.id, r]));
+          incoming.forEach(item => {
+            if (item && item.type && item.data) {
+              const id = item.id || ('imp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6));
+              byId.set(id, { ...item, id });
+            }
+          });
+          records = Array.from(byId.values());
+          saveStorage(records);
+          renderList();
+          alert(`Se importaron y guardaron ${incoming.length} registro(s).`);
+        } catch (_) {
+          alert('No se pudo leer el archivo de respaldo.');
+        } finally {
+          event.target.value = '';
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    window.addEventListener('beforeunload', () => saveStorage(records, false));
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') saveStorage(records, false);
+    });
+
+    function focusList() {
+      document.getElementById('searchInput').value = '';
+      currentFilter = 'todos';
+      document.querySelectorAll('.filter-btn').forEach((b, i) => b.classList.toggle('active', i === 0));
+      renderList();
+      document.getElementById('listSection').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    const AUTO_MOTRIZ_1 = ["Bateria","Bobina","Regulador de Carga","Distribuidor","Block","Filtro de Aire","Correa","Depósito de Agua","Bomba de Agua","Bomba de Nafta","Inyector","Caja de Velocidad","Semieje","Caja de Dirección","Carter","Alternador"];
+    const AUTO_MOTRIZ_2 = ["Motor de Arranque","Bujía","Varilla sujeta capot","Carburador","Tapa carga de Aceite","Radiador","Hélice","Tubería de Agua","Servo de Freno","Bomba Inyectora","Bomba de Freno","Embrague","Palier","Multiple Adm y Esc","Electro ventilador","Bocina"];
+    const AUTO_MOTRIZ_3 = ["Deposito Limpiaparabrisas","Cable de Bujía","Dir. Mecánica/Hidráulica","Varilla Medidora de Aceite","Tapa del Radiador","Motor Limpia Parabrisas","Aire Acondicionado","Tubería de Aire Acondic.","Compresor de Aire Acondic.","Deposito Liquido de Freno","Tapa de Inyectores","Diferencial","Cardan","Tanque de combustible","Cuerpo Mariposa","ECU (Unida de Control Motor)"];
+    const AUTO_INT_1 = ["Llave de Contacto","Espejo Retrovisor Int.","Alfombra","Relojes Adicionales","Manijas de Puertas Int.","Traba de Puerta","Cinturón de Seguridad","Cubre Volante","Instalación Eléctrica","Cielorraso Superior"];
+    const AUTO_INT_2 = ["Tablero","Palanca Cambio Marchas","Cenicero","Llave de Luces","Levanta Vidrio","Asientos","Equipo de Calefacción","Aire Acondicionado","Pantalla Multimedia","Parlantes Puertas"];
+    const AUTO_INT_3 = ["Encendedor","Cubre Alfombra","Palanca de Luces","Posa Brazos Puertas","Porta Manta","Apoya Cabeza","Volante","Solera Superior","Posa Brazos Central","Plafón de luz interna"];
+    const AUTO_LATERALES = [
+      ["Guarda barros Del. Izq.","Guarda barros Del. Der.","Guarda barros Tras. Izq.","Guarda barros Tras. Der."],
+      ["Puerta Del. Der.","Puerta Del. Izq."],
+      ["Puerta Tras. Der.","Puerta Tras. Izq."]
+    ];
+    const AUTO_RUEDAS = ["Rueda Del. Izq.","Rueda Del. Der.","Rueda Tras. Izq.","Rueda Tras. Der.","Rueda de Auxilio"];
+    const AUTO_EXT_1 = ["Antena Comun","Luneta","Luz Adicional Stop","Faros Busca Huellas","Defensa Delantera","Manijas Puertas","Tapa de Baúl","Tren Delantero","Vidrios Puertas Del."];
+    const AUTO_EXT_2 = ["Antena Eléctrica","Ventiletes","Faros Alta / Baja","Paragolpes Delantero","Enganche","Cerraduras de Puertas","Capot","Tren Trasero","Vidrios Puertas Traseras"];
+    const AUTO_EXT_3 = ["Parabrisas","Esc. Limpia Parabrisas","Esc. Limpia Luneta","Paragolpes Trasero","Grilla","Cerradura de Baúl","Silenciador","Espejos Retrovisores","Jaula Antivuelco"];
+    const AUTO_ACCESORIOS = ["Llave de Ruedas","Gato Meco / Hidraulico"];
+    const AUTO_AUDIO = ["Pasa cassette con/sin Radio Comercial","Reproductor de CD"];
+    const MOTO_GEN_1 = ["Rueda delantera","Guardabarros delanteros","Suspensión delantera","Canasto","Freno delantero","Óptica alta y baja","Manubrio","Llave de contacto","Relojes adicionales","Instrumental de tablero","Palanca de freno","Acelerador","Llave de luces","Botón de arranque","Pulsador de bocina","Cachas","Cable de freno","Guiños delanteros","Espejo retrovisor","Tanque de combustible","Tapa de tanque de combustible","Block","Varilla medidora de aceite","Batería","Bujías","Cable de bujías"];
+    const MOTO_GEN_2 = ["Bobina","Bocina","Filtro de aire","Radiador","Carburador/inyección","Caja de velocidad","Embrague","Pedal de cambio de marcha","Caño de escape","Pedal de freno","Corona","Cubrecadena","Posapies","Pie de apoyo o caballete","Asiento","Parrilla","Compartimiento para objetos","Freno Trasero","Suspensión trasera","Guardabarros trasero","Rueda trasera","Piñón","Luz trasera","Guiños traseros","Valija","Placas patentes"];
+
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+    function slug(s) { return s.toLowerCase().replace(/[^a-z0-9]/g, '_'); }
+
+    function setFilter(f, btn) {
+      currentFilter = f;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderList();
+    }
+
+    function renderList() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const listEl = document.getElementById('vehicleList');
+      document.getElementById('countBadge').textContent = records.length;
+
+      const filtered = records.filter(r => {
+        if (currentFilter !== 'todos' && r.type !== currentFilter) return false;
+        if (!q) return true;
+        const d = r.data || {};
+        const haystack = [d.dominio, d.motor, d.chasis, d.bastidor, d.cuadro_nro, d.marca, d.modelo, d.sumario, d.color, r.type].join(' ').toLowerCase();
+        return haystack.includes(q);
+      });
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="empty-state">No hay vehículos cargados que coincidan. Usá <strong>"+ Agregar Vehículo"</strong> para registrar uno.</div>`;
+        return;
+      }
+
+      const labelMap = { auto: 'Automotor', moto: 'Motovehículo', anexo: 'Anexo "A"', nota: 'Nota Cuadro' };
+
+      listEl.innerHTML = filtered.map(r => {
+        const d = r.data || {};
+        const title = d.dominio ? d.dominio : (d.cuadro_nro ? `Cuadro: ${d.cuadro_nro}` : 'Sin Dominio');
+        const sub = [d.marca, d.modelo].filter(Boolean).join(' ') || 'Sin especificar';
+        return `
+          <article class="card">
+            <div>
+              <div class="card-head">
+                <div>
+                  <div class="card-title">${escapeHtml(title)}</div>
+                  <div style="font-size:0.82rem;color:#64748b;">${escapeHtml(sub)}</div>
+                </div>
+                <span class="badge ${r.type}">${labelMap[r.type] || r.type}</span>
+              </div>
+              <div class="card-meta" style="margin-top:8px;">
+                ${d.motor ? `<div><strong>Motor N°:</strong> ${escapeHtml(d.motor)}</div>` : ''}
+                ${(d.chasis || d.bastidor || d.cuadro_nro) ? `<div><strong>Chasis / Cuadro:</strong> ${escapeHtml(d.chasis || d.bastidor || d.cuadro_nro)}</div>` : ''}
+                ${d.color ? `<div><strong>Color:</strong> ${escapeHtml(d.color)}</div>` : ''}
+                ${d.sumario ? `<div><strong>Sumario N°:</strong> ${escapeHtml(d.sumario)}</div>` : ''}
+              </div>
+            </div>
+            <div class="card-actions">
+              <button class="btn btn-sm btn-outline" onclick="editRecord('${r.id}')">Editar</button>
+              <button class="btn btn-sm btn-word" onclick="exportToWord('${r.id}')">Word (.doc)</button>
+              <button class="btn btn-sm btn-primary" onclick="printRecord('${r.id}')">Imprimir</button>
+              <button class="btn btn-sm btn-danger" onclick="deleteRecord('${r.id}')">Borrar</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openNewModal() {
+      editingId = null;
+      document.getElementById('modalTitle').textContent = 'Cargar Nuevo Vehículo / Planilla';
+      document.getElementById('formTabs').style.display = 'grid';
+      currentFormType = 'auto';
+      updateTabButtons();
+      renderFormFields('auto', {});
+      document.getElementById('formModal').classList.add('open');
+    }
+
+    function editRecord(id) {
+      const rec = records.find(r => r.id === id);
+      if (!rec) return;
+      editingId = id;
+      currentFormType = rec.type;
+      document.getElementById('modalTitle').textContent = 'Editar Registro';
+      document.getElementById('formTabs').style.display = 'none';
+      renderFormFields(rec.type, rec.data || {});
+      document.getElementById('formModal').classList.add('open');
+    }
+
+    function closeModal() { document.getElementById('formModal').classList.remove('open'); }
+
+    function switchFormType(type) {
+      currentFormType = type;
+      updateTabButtons();
+      renderFormFields(type, {});
+    }
+
+    function updateTabButtons() {
+      const types = ['auto','moto','anexo','nota'];
+      document.querySelectorAll('#formTabs .tab-btn').forEach((btn, i) => btn.classList.toggle('active', types[i] === currentFormType));
+    }
+
+    function makeCheckTable(prefix, items, data) {
+      return `<table class="planilla"><thead><tr><th>Descripción</th><th class="chk">SI</th><th class="chk">NO</th><th style="width:45px;">Cant.</th></tr></thead><tbody>
+        ${items.map(item => {
+          const key = `${prefix}_${slug(item)}`;
+          const val = data[key] || '';
+          const cant = data[`${key}_cant`] || '';
+          return `<tr><td>${item}</td><td class="chk"><input type="radio" name="${key}" value="SI" ${val==='SI'?'checked':''}/></td><td class="chk"><input type="radio" name="${key}" value="NO" ${val==='NO'?'checked':''}/></td><td><input type="text" name="${key}_cant" value="${escapeHtml(cant)}"/></td></tr>`;
+        }).join('')}
+      </tbody></table>`;
+    }
+
+    function renderFormFields(type, data) {
+      const form = document.getElementById('dynamicForm');
+      const v = k => escapeHtml(data[k] || '');
+
+      if (type === 'auto') {
+        form.innerHTML = `
+          <div class="section-title">Policía de la Provincia de Córdoba - Inventario de Automotor (2026)</div>
+          <div class="form-grid">
+            <div class="field"><label>Vehículo Tipo</label><input name="vehiculo_tipo" value="${v('vehiculo_tipo')}" /></div>
+            <div class="field"><label>Marca</label><input name="marca" value="${v('marca')}" /></div>
+            <div class="field"><label>Motor N°</label><input name="motor" value="${v('motor')}" /></div>
+            <div class="field"><label>Dominio</label><input name="dominio" value="${v('dominio')}" /></div>
+            <div class="field"><label>Modelo</label><input name="modelo" value="${v('modelo')}" /></div>
+            <div class="field"><label>Chasis N°</label><input name="chasis" value="${v('chasis')}" /></div>
+            <div class="field"><label>Estado General</label><input name="estado_general" value="${v('estado_general')}" /></div>
+            <div class="field"><label>Color</label><input name="color" value="${v('color')}" /></div>
+            <div class="field"><label>En Marcha o Remolcado</label><input name="marcha_remolcado" value="${v('marcha_remolcado')}" /></div>
+          </div>
+          <div class="section-title">Conjunto Motriz</div>
+          <div class="cols-3">${makeCheckTable('am1', AUTO_MOTRIZ_1, data)}${makeCheckTable('am2', AUTO_MOTRIZ_2, data)}${makeCheckTable('am3', AUTO_MOTRIZ_3, data)}</div>
+          <div class="section-title">Datos Equipo de G.N.C.</div>
+          <div class="table-wrap"><table class="planilla"><thead><tr><th>Elementos</th><th>Marca</th><th>Número</th><th>Observaciones</th></tr></thead><tbody>
+            ${['Regulador','Cilindro 1','Cilindro 2'].map(el => {
+              const k = `gnc_${slug(el)}`;
+              return `<tr><td>${el}</td><td><input type="text" name="${k}_marca" value="${v(k+'_marca')}"/></td><td><input type="text" name="${k}_num" value="${v(k+'_num')}"/></td><td><input type="text" name="${k}_obs" value="${v(k+'_obs')}"/></td></tr>`;
+            }).join('')}
+          </tbody></table></div>
+          <div class="section-title">Parte Interior</div>
+          <div class="cols-3">${makeCheckTable('ai1', AUTO_INT_1, data)}${makeCheckTable('ai2', AUTO_INT_2, data)}${makeCheckTable('ai3', AUTO_INT_3, data)}</div>
+          <div class="section-title">Laterales Estado (B=Bueno R=Regular M=Malo)</div>
+          <div class="cols-3">${AUTO_LATERALES.map((group, gi) => `<table class="planilla"><thead><tr><th class="chk">B</th><th class="chk">R</th><th class="chk">M</th><th>Descripción</th></tr></thead><tbody>${group.map(item => {
+            const k = `lat_${gi}_${slug(item)}`;
+            return `<tr><td class="chk"><input type="radio" name="${k}" value="B" ${data[k]==='B'?'checked':''}/></td><td class="chk"><input type="radio" name="${k}" value="R" ${data[k]==='R'?'checked':''}/></td><td class="chk"><input type="radio" name="${k}" value="M" ${data[k]==='M'?'checked':''}/></td><td>${item}</td></tr>`;
+          }).join('')}</tbody></table>`).join('')}</div>
+          <div class="section-title">Neumáticos</div>
+          <div class="table-wrap"><table class="planilla"><thead><tr><th>Descripción</th><th>Taza</th><th>Llantas Tipo</th><th>Cubierta Marca</th><th>Estado</th><th>Medida</th></tr></thead><tbody>
+            ${AUTO_RUEDAS.map(r => {
+              const k = `aru_${slug(r)}`;
+              return `<tr><td>${r}</td><td><input type="text" name="${k}_taza" value="${v(k+'_taza')}"/></td><td><input type="text" name="${k}_llanta" value="${v(k+'_llanta')}"/></td><td><input type="text" name="${k}_marca" value="${v(k+'_marca')}"/></td><td><input type="text" name="${k}_estado" value="${v(k+'_estado')}"/></td><td><input type="text" name="${k}_medida" value="${v(k+'_medida')}"/></td></tr>`;
+            }).join('')}
+          </tbody></table></div>
+          <div class="section-title">Parte Externa</div>
+          <div class="cols-3">${makeCheckTable('ae1', AUTO_EXT_1, data)}${makeCheckTable('ae2', AUTO_EXT_2, data)}${makeCheckTable('ae3', AUTO_EXT_3, data)}</div>
+          <div class="section-title">Accesorios</div>
+          <div class="cols-2">${makeCheckTable('acc', AUTO_ACCESORIOS, data)}</div>
+          <div class="section-title">Equipo de Audio</div>
+          <div class="table-wrap"><table class="planilla"><thead><tr><th>Descripción</th><th>Marca</th><th>Número</th></tr></thead><tbody>
+            ${AUTO_AUDIO.map(a => {
+              const k = `aud_${slug(a)}`;
+              return `<tr><td>${a}</td><td><input type="text" name="${k}_marca" value="${v(k+'_marca')}"/></td><td><input type="text" name="${k}_num" value="${v(k+'_num')}"/></td></tr>`;
+            }).join('')}
+          </tbody></table></div>
+          <div class="section-title">Otras Novedades y Otros Datos</div>
+          <div class="field" style="margin-bottom:8px;"><label>Otras Novedades</label><textarea name="otras_novedades" rows="3">${v('otras_novedades')}</textarea></div>
+          <div class="form-grid">
+            <div class="field"><label>Sumario Nro.</label><input name="sumario" value="${v('sumario')}" /></div>
+            <div class="field"><label>Fiscalía Interviniente</label><input name="fiscalia" value="${v('fiscalia')}" /></div>
+            <div class="field"><label>Unidad Judicial</label><input name="unidad_judicial" value="${v('unidad_judicial')}" /></div>
+            <div class="field"><label>Causa</label><input name="causa" value="${v('causa')}" /></div>
+            <div class="field"><label>RUV</label><input name="ruv" value="${v('ruv')}" /></div>
+            <div class="field"><label>Quien Entrega</label><input name="entrega" value="${v('entrega')}" /></div>
+            <div class="field"><label>Quien Recibe</label><input name="recibe" value="${v('recibe')}" /></div>
+          </div>
+        `;
+      } else if (type === 'moto') {
+        form.innerHTML = `
+          <div class="section-title">Policía de la Provincia de Córdoba - Inventario de Motovehículo 2026</div>
+          <div class="form-grid">
+            <div class="field"><label>Marca</label><input name="marca" value="${v('marca')}" /></div>
+            <div class="field"><label>Modelo</label><input name="modelo" value="${v('modelo')}" /></div>
+            <div class="field"><label>Tipo</label><input name="vehiculo_tipo" value="${v('vehiculo_tipo') || 'MOTOCICLETA'}" /></div>
+            <div class="field"><label>Dominio</label><input name="dominio" value="${v('dominio')}" /></div>
+            <div class="field"><label>Color</label><input name="color" value="${v('color')}" /></div>
+            <div class="field"><label>Remolcado / En Marcha</label><input name="marcha_remolcado" value="${v('marcha_remolcado')}" /></div>
+            <div class="field"><label>Motor N°</label><input name="motor" value="${v('motor')}" /></div>
+            <div class="field"><label>Bastidor</label><input name="bastidor" value="${v('bastidor')}" /></div>
+            <div class="field"><label>Estado</label><input name="estado_general" value="${v('estado_general')}" /></div>
+            <div class="field"><label>Sumario N°</label><input name="sumario" value="${v('sumario')}" /></div>
+            <div class="field"><label>Causa</label><input name="causa" value="${v('causa')}" /></div>
+            <div class="field"><label>Mag. Intvte.</label><input name="magistrado" value="${v('magistrado')}" /></div>
+          </div>
+          <div class="section-title">Conjunto General</div>
+          <div class="cols-2">${makeCheckTable('mg1', MOTO_GEN_1, data)}${makeCheckTable('mg2', MOTO_GEN_2, data)}</div>
+          <div class="section-title">Neumáticos</div>
+          <div class="table-wrap"><table class="planilla"><thead><tr><th>Descripción</th><th>Llantas Tipo</th><th>Marca Cubiertas</th><th>Estado</th><th>Medida</th></tr></thead><tbody>
+            ${['Rueda Delantera','Rueda Trasera'].map(r => {
+              const k = `mru_${slug(r)}`;
+              return `<tr><td>${r}</td><td><input type="text" name="${k}_llanta" value="${v(k+'_llanta')}"/></td><td><input type="text" name="${k}_marca" value="${v(k+'_marca')}"/></td><td><input type="text" name="${k}_estado" value="${v(k+'_estado')}"/></td><td><input type="text" name="${k}_medida" value="${v(k+'_medida')}"/></td></tr>`;
+            }).join('')}
+          </tbody></table></div>
+        `;
+      } else if (type === 'anexo') {
+        form.innerHTML = `
+          <div class="section-title">ANEXO "A" 2026 - Vehículo Secuestrado en Causa Judicial / Contravencional</div>
+          <div class="form-grid">
+            <div class="field"><label>Unidad Judicial</label><input name="unidad_judicial" value="${v('unidad_judicial')}" /></div>
+            <div class="field"><label>Sumario N°</label><input name="sumario" value="${v('sumario')}" /></div>
+            <div class="field"><label>Fecha</label><input name="fecha_documento" value="${v('fecha_documento')}" /></div>
+            <div class="field"><label>Sumariante</label><input name="sumariante" value="${v('sumariante')}" /></div>
+            <div class="field"><label>Modelo</label><input name="modelo" value="${v('modelo')}" /></div>
+            <div class="field"><label>Dominio</label><input name="dominio" value="${v('dominio')}" /></div>
+            <div class="field"><label>Motor N°</label><input name="motor" value="${v('motor')}" /></div>
+            <div class="field"><label>Chasis / Bastidor N°</label><input name="chasis" value="${v('chasis')}" /></div>
+            <div class="field"><label>Color</label><input name="color" value="${v('color')}" /></div>
+            <div class="field"><label>Informe Técnico Numérico</label><input name="informe_tecnico" value="${v('informe_tecnico')}" /></div>
+            <div class="field"><label>Revenido Químico</label><input name="revenido_quimico" value="${v('revenido_quimico')}" /></div>
+            <div class="field"><label>Resultado / Observaciones</label><input name="resultado_obs" value="${v('resultado_obs')}" /></div>
+            <div class="field"><label>Fecha del Secuestro</label><input name="fecha_secuestro" value="${v('fecha_secuestro')}" /></div>
+            <div class="field"><label>Magistrado Interviniente</label><input name="magistrado" value="${v('magistrado')}" /></div>
+            <div class="field"><label>Comisaría que Traslada</label><input name="comisaria_traslada" value="${v('comisaria_traslada')}" /></div>
+          </div>
+          <div class="field"><label>Observaciones Generales</label><textarea name="observaciones" rows="3">${v('observaciones')}</textarea></div>
+        `;
+      } else {
+        form.innerHTML = `
+          <div class="section-title">Nota de Ingreso de Cuadro de Motocicleta</div>
+          <div class="nota-box">
+            <div style="text-align:right;margin-bottom:12px;">CÓRDOBA, <input class="nota-inline" style="width:45px;" name="dia" value="${v('dia')}"/> de <input class="nota-inline" style="width:110px;" name="mes" value="${v('mes')}"/> de 2026</div>
+            <div style="text-align:right;margin-bottom:16px;text-decoration:underline;font-weight:700;">OBJETO: SOLICITAR</div>
+            <div style="font-weight:700;margin-bottom:12px;">SEÑOR JEFE DEPÓSITO JUDICIAL N°2<br/>S________/________D</div>
+            <p style="margin-bottom:12px;">1. Por la presente me dirijo a Ud. a los fines de SOLICITAR, quiera tener a bien y por su intermedio ante quien corresponda autorice el INGRESO DE UN (01) CUADRO DE MOTOCICLETA en calidad de secuestro a su depósito detallando el mismo:<br/><strong>N° DE SUMARIO:</strong> <input class="nota-inline" style="width:160px;" name="sumario" value="${v('sumario')}"/></p>
+            <div class="form-grid" style="margin:12px 0;">
+              <div class="field"><label>Marca</label><input name="marca" value="${v('marca')}"/></div>
+              <div class="field"><label>Modelo</label><input name="modelo" value="${v('modelo')}"/></div>
+              <div class="field"><label>Color</label><input name="color" value="${v('color')}"/></div>
+              <div class="field"><label>Cuadro N°</label><input name="cuadro_nro" value="${v('cuadro_nro')}"/></div>
+            </div>
+            <p style="margin-bottom:10px;">2. Cabe aclarar que el Ayte. Fiscal de la Unidad Judicial <input class="nota-inline" style="width:110px;" name="unidad_judicial" value="${v('unidad_judicial')}"/> (Ayudante Fiscal: <input class="nota-inline" style="width:150px;" name="ayudante_fiscal" value="${v('ayudante_fiscal')}"/>) no firmó dicho oficio ante la premura del caso.</p>
+            <p>3.- A su conocimiento y demás efectos que estime corresponder.</p>
+          </div>
+        `;
+      }
+    }
+
+    function saveRecord() {
+      const formData = new FormData(document.getElementById('dynamicForm'));
+      const dataObj = {};
+      for (const [k, val] of formData.entries()) dataObj[k] = typeof val === 'string' ? val.trim() : val;
+
+      if (editingId) {
+        const idx = records.findIndex(r => r.id === editingId);
+        if (idx !== -1) records[idx].data = dataObj;
+      } else {
+        records.unshift({ id: 'reg_' + Date.now(), type: currentFormType, data: dataObj, createdAt: new Date().toISOString() });
+      }
+      saveStorage(records);
+      renderList();
+      closeModal();
+    }
+
+    function deleteRecord(id) {
+      if (!confirm('¿Seguro que deseás eliminar este registro?')) return;
+      records = records.filter(r => r.id !== id);
+      saveStorage(records);
+      renderList();
+    }
+
+    function printCheckTable(prefix, items, data) {
+      return `<table border="1" cellspacing="0" cellpadding="2" style="width:100%;border-collapse:collapse;font-size:9.5px;"><thead><tr><th>Descripción</th><th>SI</th><th>NO</th><th>Cant.</th></tr></thead><tbody>
+        ${items.map(item => {
+          const k = `${prefix}_${slug(item)}`;
+          return `<tr><td>${item}</td><td align="center">${data[k]==='SI'?'X':''}</td><td align="center">${data[k]==='NO'?'X':''}</td><td align="center">${escapeHtml(data[`${k}_cant`]||'')}</td></tr>`;
+        }).join('')}
+      </tbody></table>`;
+    }
+
+    function buildDocumentHtml(rec) {
+      const d = rec.data || {};
+      const v = k => escapeHtml(d[k] || '');
+
+      if (rec.type === 'nota') {
+        return `
+          <div style="font-family:Calibri,Arial,sans-serif;font-size:12pt;line-height:1.6;padding:24px;">
+            <div style="text-align:right;margin-bottom:16px;">CÓRDOBA, ${v('dia')||'____'} de ${v('mes')||'__________'} de 2026</div>
+            <div style="text-align:right;text-decoration:underline;font-weight:bold;margin-bottom:20px;">OBJETO: SOLICITAR</div>
+            <div style="font-weight:bold;margin-bottom:16px;">SEÑOR JEFE DEPÓSITO JUDICIAL N°2<br/>S________/________D</div>
+            <p>1. Por la presente me dirijo a Ud. a los fines de SOLICITAR, quiera tener a bien y por su intermedio ante quien corresponda autorice el INGRESO DE UN (01) CUADRO DE MOTOCICLETA en calidad de secuestro a su depósito detallando el mismo:<br/><b>N° DE SUMARIO:</b> ${v('sumario')}</p>
+            <p style="margin-left:12px;"><b>DATOS DEL CUADRO:</b><br/>MARCA: ${v('marca')}<br/>MODELO: ${v('modelo')}<br/>COLOR: ${v('color')}<br/>CUADRO N°: ${v('cuadro_nro')}</p>
+            <p>2. Cabe aclarar que el Ayte. Fiscal de la Unidad Judicial ${v('unidad_judicial')} (Ayudante Fiscal: ${v('ayudante_fiscal')}) no firmó dicho oficio ante la premura del caso.</p>
+            <p>3.- A su conocimiento y demás efectos que estime corresponder.</p>
+          </div>`;
+      }
+
+      if (rec.type === 'anexo') {
+        return `
+          <div style="font-family:Calibri,Arial,sans-serif;padding:18px;">
+            <h2 style="text-align:center;margin:0 0 6px;">DEPÓSITO DISTRITO XII — ANEXO "A" 2026</h2>
+            <p style="text-align:center;font-weight:bold;">VEHÍCULO SECUESTRADO EN CAUSA JUDICIAL / CONTRAVENCIONAL</p>
+            <table border="1" cellspacing="0" cellpadding="5" style="width:100%;border-collapse:collapse;font-size:10.5pt;">
+              <tr><td><b>UNIDAD JUDICIAL:</b> ${v('unidad_judicial')}</td></tr>
+              <tr><td><b>SUMARIO N°:</b> ${v('sumario')}</td></tr>
+              <tr><td><b>FECHA:</b> ${v('fecha_documento')}</td></tr>
+              <tr><td><b>SUMARIANTE:</b> ${v('sumariante')}</td></tr>
+              <tr><th style="background:#eee;">DATOS DEL VEHÍCULO</th></tr>
+              <tr><td><b>MODELO:</b> ${v('modelo')}</td></tr>
+              <tr><td><b>DOMINIO:</b> ${v('dominio')}</td></tr>
+              <tr><td><b>MOTOR N°:</b> ${v('motor')}</td></tr>
+              <tr><td><b>CHASIS / BASTIDOR N°:</b> ${v('chasis')}</td></tr>
+              <tr><td><b>COLOR:</b> ${v('color')}</td></tr>
+              <tr><td><b>INFORME TÉCNICO NUMÉRICO:</b> ${v('informe_tecnico')}</td></tr>
+              <tr><td><b>REVENIDO QUÍMICO:</b> ${v('revenido_quimico')}</td></tr>
+              <tr><td><b>RESULTADO / OBSERVACIONES:</b> ${v('resultado_obs')}</td></tr>
+              <tr><td><b>FECHA DEL SECUESTRO:</b> ${v('fecha_secuestro')}</td></tr>
+              <tr><td><b>MAGISTRADO INTERVINIENTE:</b> ${v('magistrado')}</td></tr>
+              <tr><td><b>COMISARÍA QUE TRASLADA:</b> ${v('comisaria_traslada')}</td></tr>
+              <tr><td><b>OBSERVACIONES:</b> ${v('observaciones')}</td></tr>
+            </table>
+          </div>`;
+      }
+
+      if (rec.type === 'moto') {
+        return `
+          <div style="font-family:Calibri,Arial,sans-serif;padding:12px;">
+            <h2 style="text-align:center;margin:0 0 8px;">DEPÓSITO DISTRITO XII — INVENTARIO DE MOTOVEHÍCULO 2026</h2>
+            <p style="font-size:10pt;"><b>MARCA:</b> ${v('marca')} | <b>MODELO:</b> ${v('modelo')} | <b>DOMINIO:</b> ${v('dominio')} | <b>MOTOR:</b> ${v('motor')} | <b>BASTIDOR:</b> ${v('bastidor')} | <b>COLOR:</b> ${v('color')} | <b>SUMARIO:</b> ${v('sumario')}</p>
+            <table style="width:100%;border-collapse:collapse;"><tr>
+              <td style="vertical-align:top;padding-right:4px;">${printCheckTable('mg1', MOTO_GEN_1, d)}</td>
+              <td style="vertical-align:top;padding-left:4px;">${printCheckTable('mg2', MOTO_GEN_2, d)}</td>
+            </tr></table>
+          </div>`;
+      }
+
+      return `
+        <div style="font-family:Calibri,Arial,sans-serif;padding:12px;">
+          <h2 style="text-align:center;margin:0 0 8px;">DEPÓSITO DISTRITO XII — INVENTARIO DE AUTOMOTOR (2026)</h2>
+          <p style="font-size:10pt;"><b>TIPO:</b> ${v('vehiculo_tipo')} | <b>MARCA:</b> ${v('marca')} | <b>MODELO:</b> ${v('modelo')} | <b>DOMINIO:</b> ${v('dominio')} | <b>MOTOR:</b> ${v('motor')} | <b>CHASIS:</b> ${v('chasis')} | <b>COLOR:</b> ${v('color')}</p>
+          <table style="width:100%;border-collapse:collapse;"><tr>
+            <td style="vertical-align:top;padding-right:3px;">${printCheckTable('am1', AUTO_MOTRIZ_1, d)}</td>
+            <td style="vertical-align:top;padding:0 3px;">${printCheckTable('am2', AUTO_MOTRIZ_2, d)}</td>
+            <td style="vertical-align:top;padding-left:3px;">${printCheckTable('am3', AUTO_MOTRIZ_3, d)}</td>
+          </tr></table>
+          <p style="margin-top:8px;font-size:10pt;"><b>OTRAS NOVEDADES:</b> ${v('otras_novedades')}</p>
+          <p style="font-size:10pt;"><b>SUMARIO:</b> ${v('sumario')} | <b>FISCALÍA:</b> ${v('fiscalia')} | <b>U. JUDICIAL:</b> ${v('unidad_judicial')} | <b>CAUSA:</b> ${v('causa')}</p>
+        </div>`;
+    }
+
+    function exportToWord(id) {
+      const rec = records.find(r => r.id === id);
+      if (!rec) return;
+      const bodyHtml = buildDocumentHtml(rec);
+      const wordDoc = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>Depósito Distrito XII</title></head><body>${bodyHtml}</body></html>`;
+      const blob = new Blob(['\ufeff', wordDoc], { type: 'application/msword' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const dom = (rec.data?.dominio || rec.data?.cuadro_nro || rec.type).replace(/[^a-zA-Z0-9_-]/g, '_');
+      a.href = url;
+      a.download = `DistritoXII_${rec.type}_${dom}.doc`;
+      document.body.appendChild(a);
+      a.click();
+      if (a.parentNode) a.parentNode.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function printRecord(id) {
+      const rec = records.find(r => r.id === id);
+      if (!rec) return;
+      document.getElementById('printArea').innerHTML = buildDocumentHtml(rec);
+      window.print();
+    }
+
+    renderList();
+  </script>
+</body>
+</html>
