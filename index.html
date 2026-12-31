@@ -11,6 +11,8 @@
       --primary: #0f172a;
       --accent: #1d4ed8;
       --accent-hover: #1e40af;
+      --auto: #059669;
+      --moto: #d97706;
       --border: #cbd5e1;
       --text: #0f172a;
       --muted: #64748b;
@@ -32,7 +34,7 @@
       padding-bottom: 40px;
     }
 
-    /* BLOQUEO POR CLAVE */
+    /* PANTALLA DE BLOQUEO */
     .lock-screen {
       position: fixed;
       inset: 0;
@@ -121,6 +123,7 @@
       display: none !important;
     }
 
+    /* ENCABEZADO */
     header {
       background: var(--primary);
       color: #fff;
@@ -150,7 +153,7 @@
 
     .header-actions {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
       align-items: center;
     }
@@ -160,10 +163,10 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 9px 14px;
+      padding: 9px 13px;
       border-radius: var(--radius);
       border: 1px solid transparent;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
       transition: background 0.15s, border-color 0.15s;
@@ -172,6 +175,12 @@
 
     .btn-primary { background: var(--accent); color: #fff; }
     .btn-primary:hover { background: var(--accent-hover); }
+
+    .btn-auto { background: var(--auto); color: #fff; }
+    .btn-auto:hover { background: #047857; }
+
+    .btn-moto { background: var(--moto); color: #fff; }
+    .btn-moto:hover { background: #b45309; }
 
     .btn-outline { background: #fff; color: var(--text); border-color: var(--border); }
     .btn-outline:hover { background: #f8fafc; }
@@ -205,6 +214,44 @@
       flex-wrap: wrap;
     }
 
+    /* BARRA DE CATEGORÍAS Y BUSCADOR */
+    .category-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .cat-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: #334155;
+    }
+
+    .cat-card .cat-num {
+      background: #f1f5f9;
+      padding: 2px 10px;
+      border-radius: 99px;
+      font-size: 0.82rem;
+    }
+
+    .cat-card.active-todos { border-color: var(--primary); background: var(--primary); color: #fff; }
+    .cat-card.active-todos .cat-num { background: rgba(255,255,255,0.2); color: #fff; }
+
+    .cat-card.active-auto { border-color: var(--auto); background: #ecfdf5; color: #065f46; }
+    .cat-card.active-auto .cat-num { background: var(--auto); color: #fff; }
+
+    .cat-card.active-moto { border-color: var(--moto); background: #fffbeb; color: #92400e; }
+    .cat-card.active-moto .cat-num { background: var(--moto); color: #fff; }
+
     .toolbar {
       background: var(--surface);
       padding: 14px 16px;
@@ -229,12 +276,12 @@
     .filter-group { display: flex; gap: 6px; flex-wrap: wrap; }
 
     .filter-btn {
-      padding: 8px 13px;
+      padding: 8px 12px;
       border-radius: var(--radius);
       border: 1px solid var(--border);
       background: #fff;
       color: var(--muted);
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -244,6 +291,7 @@
       border-color: var(--primary);
     }
 
+    /* TARJETAS */
     .grid-list {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
@@ -271,18 +319,21 @@
       padding-bottom: 10px;
     }
 
+    .badges { display: flex; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
+
     .badge {
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-weight: 700;
       text-transform: uppercase;
-      padding: 3px 9px;
+      padding: 3px 8px;
       border-radius: 99px;
       background: #e0e7ff;
       color: #1e40af;
     }
-    .badge.moto { background: #fef3c7; color: #92400e; }
-    .badge.anexo { background: #dcfce7; color: #166534; }
-    .badge.nota { background: #f3e8ff; color: #6b21a8; }
+    .badge.cat-auto { background: #d1fae5; color: #065f46; }
+    .badge.cat-moto { background: #fef3c7; color: #92400e; }
+    .badge.doc-anexo { background: #dcfce7; color: #166534; }
+    .badge.doc-nota { background: #f3e8ff; color: #6b21a8; }
 
     .card-title { font-size: 1.05rem; font-weight: 700; color: var(--primary); }
 
@@ -313,6 +364,7 @@
       color: var(--muted);
     }
 
+    /* MODAL */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -322,7 +374,7 @@
       justify-content: center;
       z-index: 100;
       overflow-y: auto;
-      padding: 24px 14px;
+      padding: 20px 12px;
     }
     .modal-backdrop.open { display: flex; }
 
@@ -356,6 +408,13 @@
       justify-content: flex-end;
       gap: 10px;
       flex-wrap: wrap;
+    }
+
+    .cat-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
     }
 
     .form-tabs {
@@ -457,6 +516,10 @@
       header, .container, .modal-backdrop, .lock-screen { display: none !important; }
       #printArea { display: block !important; width: 100%; font-size: 11px; color: #000; }
     }
+
+    @media (max-width: 640px) {
+      .category-bar { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body class="locked">
@@ -485,11 +548,12 @@
     <div class="header-inner">
       <h1>Depósito Distrito XII</h1>
       <div class="header-actions">
+        <button class="btn btn-auto" onclick="openNewModal('auto')">+ Nuevo Auto</button>
+        <button class="btn btn-moto" onclick="openNewModal('moto')">+ Nueva Moto</button>
         <button class="btn btn-outline" onclick="focusList()">Ver Cargados (<span id="countBadge">0</span>)</button>
         <button class="btn btn-outline" onclick="exportBackupJson()">Respaldar (.json)</button>
         <button class="btn btn-outline" onclick="document.getElementById('importFile').click()">Importar</button>
         <input type="file" id="importFile" accept=".json,application/json" style="display:none;" onchange="importBackupJson(event)" />
-        <button class="btn btn-primary" onclick="openNewModal()">+ Agregar Vehículo</button>
         <button class="btn btn-outline" onclick="lockApp()">Bloquear</button>
       </div>
     </div>
@@ -497,20 +561,35 @@
 
   <main class="container" id="listSection">
     <div class="storage-status" id="storageStatus">
-      <span>Guardado automático activo en este equipo (persiste al cerrar).</span>
+      <span>Guardado automático activo en este equipo (persiste al cerrar y se exporta completo a Word).</span>
       <span id="lastSavedLabel">Sin cambios recientes</span>
+    </div>
+
+    <!-- DIVISIÓN PRINCIPAL: AUTOS / MOTOS -->
+    <div class="category-bar">
+      <div class="cat-card active-todos" id="catTodos" onclick="setCategoryFilter('todos')">
+        <span>Todos los Vehículos</span>
+        <span class="cat-num" id="numTodos">0</span>
+      </div>
+      <div class="cat-card" id="catAutos" onclick="setCategoryFilter('auto')">
+        <span>Autos</span>
+        <span class="cat-num" id="numAutos">0</span>
+      </div>
+      <div class="cat-card" id="catMotos" onclick="setCategoryFilter('moto')">
+        <span>Motos</span>
+        <span class="cat-num" id="numMotos">0</span>
+      </div>
     </div>
 
     <div class="toolbar">
       <div class="search-box">
-        <input type="text" id="searchInput" placeholder="Buscar por patente/dominio, motor, chasis, marca, modelo o sumario..." oninput="renderList()" />
+        <input type="text" id="searchInput" placeholder="Buscar por patente/dominio, motor, chasis, cuadro, marca, modelo o sumario..." oninput="renderList()" />
       </div>
       <div class="filter-group">
-        <button class="filter-btn active" onclick="setFilter('todos', this)">Todos</button>
-        <button class="filter-btn" onclick="setFilter('auto', this)">Automotores</button>
-        <button class="filter-btn" onclick="setFilter('moto', this)">Motovehículos</button>
-        <button class="filter-btn" onclick="setFilter('anexo', this)">Anexo A</button>
-        <button class="filter-btn" onclick="setFilter('nota', this)">Nota Cuadro</button>
+        <button class="filter-btn active" onclick="setDocFilter('todos', this)">Todas las hojas</button>
+        <button class="filter-btn" onclick="setDocFilter('inventario', this)">Inventarios</button>
+        <button class="filter-btn" onclick="setDocFilter('anexo', this)">Anexo "A"</button>
+        <button class="filter-btn" onclick="setDocFilter('nota', this)">Nota Cuadro</button>
       </div>
     </div>
 
@@ -524,17 +603,16 @@
         <button class="btn btn-sm btn-outline" onclick="closeModal()">Cerrar</button>
       </div>
       <div class="modal-body">
-        <div class="form-tabs" id="formTabs">
-          <button type="button" class="tab-btn active" onclick="switchFormType('auto')">Inventario Automotor (2026)</button>
-          <button type="button" class="tab-btn" onclick="switchFormType('moto')">Inventario Motovehículo (2026)</button>
-          <button type="button" class="tab-btn" onclick="switchFormType('anexo')">Anexo "A" 2026</button>
-          <button type="button" class="tab-btn" onclick="switchFormType('nota')">Nota Ingreso Cuadro</button>
+        <div class="cat-switch" id="modalCatSwitch">
+          <button type="button" class="tab-btn active" id="btnCatAuto" onclick="switchModalCategory('auto')">Sección: Auto</button>
+          <button type="button" class="tab-btn" id="btnCatMoto" onclick="switchModalCategory('moto')">Sección: Moto</button>
         </div>
+        <div class="form-tabs" id="formTabs"></div>
         <form id="dynamicForm"></form>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-outline" onclick="closeModal()">Cancelar</button>
-        <button type="button" class="btn btn-primary" onclick="saveRecord()">Guardar Registro</button>
+        <button type="button" class="btn btn-primary" onclick="saveRecord()">Guardar Vehículo</button>
       </div>
     </div>
   </div>
@@ -544,10 +622,11 @@
   <script>
     const ACCESS_KEY = 'policiacba';
     const SESSION_AUTH_KEY = 'deposito_distrito_xii_auth_v1';
-    const STORAGE_KEY = 'deposito_distrito_xii_v1';
-    const BACKUP_KEY = 'deposito_distrito_xii_backup_v1';
-    const SEED_DONE_KEY = 'deposito_distrito_xii_seed_done_v1';
+    const STORAGE_KEY = 'deposito_distrito_xii_v2';
+    const BACKUP_KEY = 'deposito_distrito_xii_backup_v2';
+    const SEED_DONE_KEY = 'deposito_distrito_xii_seed_done_v2';
 
+    /* === CLAVE Y OJITO === */
     function setEyeIcon(isVisible) {
       const icon = document.getElementById('eyeIcon');
       if (!icon) return;
@@ -592,8 +671,7 @@
       closeModal();
       document.body.classList.add('locked');
       document.getElementById('lockError').textContent = '';
-      const lockEl = document.getElementById('lockScreen');
-      lockEl.style.display = 'flex';
+      document.getElementById('lockScreen').style.display = 'flex';
       resetKeyInput();
       document.getElementById('accessKeyInput').focus();
     }
@@ -609,9 +687,11 @@
       }
     })();
 
+    /* === REGISTROS DE PRUEBA === */
     const SAMPLE_RECORDS = [
       {
         id: 'seed_auto_1',
+        category: 'auto',
         type: 'auto',
         createdAt: '2026-12-10T10:00:00.000Z',
         data: {
@@ -626,6 +706,7 @@
       },
       {
         id: 'seed_moto_1',
+        category: 'moto',
         type: 'moto',
         createdAt: '2026-12-15T14:30:00.000Z',
         data: {
@@ -638,7 +719,8 @@
         }
       },
       {
-        id: 'seed_anexo_1',
+        id: 'seed_anexo_auto_1',
+        category: 'auto',
         type: 'anexo',
         createdAt: '2026-12-20T09:15:00.000Z',
         data: {
@@ -652,7 +734,8 @@
         }
       },
       {
-        id: 'seed_nota_1',
+        id: 'seed_nota_moto_1',
+        category: 'moto',
         type: 'nota',
         createdAt: '2026-12-28T11:00:00.000Z',
         data: {
@@ -665,13 +748,20 @@
 
     function cloneData(obj) { return JSON.parse(JSON.stringify(obj)); }
 
+    function normalizeRecord(r) {
+      if (!r.category) {
+        r.category = (r.type === 'moto' || r.type === 'nota') ? 'moto' : 'auto';
+      }
+      return r;
+    }
+
     function readStorageArray(key) {
       try {
         const raw = window.localStorage.getItem(key);
         if (!raw) return null;
         const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) return parsed;
-        if (parsed && Array.isArray(parsed.records)) return parsed.records;
+        if (Array.isArray(parsed)) return parsed.map(normalizeRecord);
+        if (parsed && Array.isArray(parsed.records)) return parsed.records.map(normalizeRecord);
       } catch (_) {}
       return null;
     }
@@ -712,7 +802,7 @@
         if (labelEl && updateLabel) {
           labelEl.textContent = 'Guardado: ' + new Date().toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
         }
-      } catch (err) {
+      } catch (_) {
         if (statusEl) {
           statusEl.style.background = '#fee2e2';
           statusEl.style.borderColor = '#fca5a5';
@@ -724,7 +814,9 @@
     }
 
     let records = loadInitialRecords();
-    let currentFilter = 'todos';
+    let currentCategoryFilter = 'todos'; // todos | auto | moto
+    let currentDocFilter = 'todos';      // todos | inventario | anexo | nota
+    let currentModalCategory = 'auto';
     let currentFormType = 'auto';
     let editingId = null;
 
@@ -757,7 +849,7 @@
           incoming.forEach(item => {
             if (item && item.type && item.data) {
               const id = item.id || ('imp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6));
-              byId.set(id, { ...item, id });
+              byId.set(id, normalizeRecord({ ...item, id }));
             }
           });
           records = Array.from(byId.values());
@@ -778,14 +870,7 @@
       if (document.visibilityState === 'hidden') saveStorage(records, false);
     });
 
-    function focusList() {
-      document.getElementById('searchInput').value = '';
-      currentFilter = 'todos';
-      document.querySelectorAll('.filter-btn').forEach((b, i) => b.classList.toggle('active', i === 0));
-      renderList();
-      document.getElementById('listSection').scrollIntoView({ behavior: 'smooth' });
-    }
-
+    /* === LISTAS OFICIALES DE LAS PLANILLAS === */
     const AUTO_MOTRIZ_1 = ["Bateria","Bobina","Regulador de Carga","Distribuidor","Block","Filtro de Aire","Correa","Depósito de Agua","Bomba de Agua","Bomba de Nafta","Inyector","Caja de Velocidad","Semieje","Caja de Dirección","Carter","Alternador"];
     const AUTO_MOTRIZ_2 = ["Motor de Arranque","Bujía","Varilla sujeta capot","Carburador","Tapa carga de Aceite","Radiador","Hélice","Tubería de Agua","Servo de Freno","Bomba Inyectora","Bomba de Freno","Embrague","Palier","Multiple Adm y Esc","Electro ventilador","Bocina"];
     const AUTO_MOTRIZ_3 = ["Deposito Limpiaparabrisas","Cable de Bujía","Dir. Mecánica/Hidráulica","Varilla Medidora de Aceite","Tapa del Radiador","Motor Limpia Parabrisas","Aire Acondicionado","Tubería de Aire Acondic.","Compresor de Aire Acondic.","Deposito Liquido de Freno","Tapa de Inyectores","Diferencial","Cardan","Tanque de combustible","Cuerpo Mariposa","ECU (Unida de Control Motor)"];
@@ -803,6 +888,7 @@
     const AUTO_EXT_3 = ["Parabrisas","Esc. Limpia Parabrisas","Esc. Limpia Luneta","Paragolpes Trasero","Grilla","Cerradura de Baúl","Silenciador","Espejos Retrovisores","Jaula Antivuelco"];
     const AUTO_ACCESORIOS = ["Llave de Ruedas","Gato Meco / Hidraulico"];
     const AUTO_AUDIO = ["Pasa cassette con/sin Radio Comercial","Reproductor de CD"];
+
     const MOTO_GEN_1 = ["Rueda delantera","Guardabarros delanteros","Suspensión delantera","Canasto","Freno delantero","Óptica alta y baja","Manubrio","Llave de contacto","Relojes adicionales","Instrumental de tablero","Palanca de freno","Acelerador","Llave de luces","Botón de arranque","Pulsador de bocina","Cachas","Cable de freno","Guiños delanteros","Espejo retrovisor","Tanque de combustible","Tapa de tanque de combustible","Block","Varilla medidora de aceite","Batería","Bujías","Cable de bujías"];
     const MOTO_GEN_2 = ["Bobina","Bocina","Filtro de aire","Radiador","Carburador/inyección","Caja de velocidad","Embrague","Pedal de cambio de marcha","Caño de escape","Pedal de freno","Corona","Cubrecadena","Posapies","Pie de apoyo o caballete","Asiento","Parrilla","Compartimiento para objetos","Freno Trasero","Suspensión trasera","Guardabarros trasero","Rueda trasera","Piñón","Luz trasera","Guiños traseros","Valija","Placas patentes"];
 
@@ -811,8 +897,31 @@
     }
     function slug(s) { return s.toLowerCase().replace(/[^a-z0-9]/g, '_'); }
 
-    function setFilter(f, btn) {
-      currentFilter = f;
+    /* === FILTROS Y LISTADO === */
+    function focusList() {
+      document.getElementById('searchInput').value = '';
+      currentCategoryFilter = 'todos';
+      currentDocFilter = 'todos';
+      updateCategoryButtons();
+      document.querySelectorAll('.filter-btn').forEach((b, i) => b.classList.toggle('active', i === 0));
+      renderList();
+      document.getElementById('listSection').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function setCategoryFilter(cat) {
+      currentCategoryFilter = cat;
+      updateCategoryButtons();
+      renderList();
+    }
+
+    function updateCategoryButtons() {
+      document.getElementById('catTodos').className = 'cat-card' + (currentCategoryFilter === 'todos' ? ' active-todos' : '');
+      document.getElementById('catAutos').className = 'cat-card' + (currentCategoryFilter === 'auto' ? ' active-auto' : '');
+      document.getElementById('catMotos').className = 'cat-card' + (currentCategoryFilter === 'moto' ? ' active-moto' : '');
+    }
+
+    function setDocFilter(docType, btn) {
+      currentDocFilter = docType;
       document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       renderList();
@@ -821,27 +930,46 @@
     function renderList() {
       const q = document.getElementById('searchInput').value.trim().toLowerCase();
       const listEl = document.getElementById('vehicleList');
+
+      const totalAutos = records.filter(r => r.category === 'auto').length;
+      const totalMotos = records.filter(r => r.category === 'moto').length;
       document.getElementById('countBadge').textContent = records.length;
+      document.getElementById('numTodos').textContent = records.length;
+      document.getElementById('numAutos').textContent = totalAutos;
+      document.getElementById('numMotos').textContent = totalMotos;
 
       const filtered = records.filter(r => {
-        if (currentFilter !== 'todos' && r.type !== currentFilter) return false;
+        if (currentCategoryFilter !== 'todos' && r.category !== currentCategoryFilter) return false;
+        if (currentDocFilter === 'inventario' && !(r.type === 'auto' || r.type === 'moto')) return false;
+        if (currentDocFilter === 'anexo' && r.type !== 'anexo') return false;
+        if (currentDocFilter === 'nota' && r.type !== 'nota') return false;
         if (!q) return true;
         const d = r.data || {};
-        const haystack = [d.dominio, d.motor, d.chasis, d.bastidor, d.cuadro_nro, d.marca, d.modelo, d.sumario, d.color, r.type].join(' ').toLowerCase();
+        const haystack = [d.dominio, d.motor, d.chasis, d.bastidor, d.cuadro_nro, d.marca, d.modelo, d.sumario, d.color, r.category, r.type].join(' ').toLowerCase();
         return haystack.includes(q);
       });
 
       if (!filtered.length) {
-        listEl.innerHTML = `<div class="empty-state">No hay vehículos cargados que coincidan. Usá <strong>"+ Agregar Vehículo"</strong> para registrar uno.</div>`;
+        listEl.innerHTML = `<div class="empty-state">No hay vehículos en esta vista. Usá <strong>"+ Nuevo Auto"</strong> o <strong>"+ Nueva Moto"</strong> para registrar uno.</div>`;
         return;
       }
 
-      const labelMap = { auto: 'Automotor', moto: 'Motovehículo', anexo: 'Anexo "A"', nota: 'Nota Cuadro' };
+      const docLabelMap = {
+        auto: 'Inventario Automotor',
+        moto: 'Inventario Motovehículo',
+        anexo: 'Anexo "A" 2026',
+        nota: 'Nota Cuadro'
+      };
 
       listEl.innerHTML = filtered.map(r => {
         const d = r.data || {};
         const title = d.dominio ? d.dominio : (d.cuadro_nro ? `Cuadro: ${d.cuadro_nro}` : 'Sin Dominio');
         const sub = [d.marca, d.modelo].filter(Boolean).join(' ') || 'Sin especificar';
+        const catBadge = r.category === 'moto'
+          ? '<span class="badge cat-moto">Moto</span>'
+          : '<span class="badge cat-auto">Auto</span>';
+        const docClass = r.type === 'anexo' ? 'doc-anexo' : (r.type === 'nota' ? 'doc-nota' : '');
+
         return `
           <article class="card">
             <div>
@@ -850,7 +978,10 @@
                   <div class="card-title">${escapeHtml(title)}</div>
                   <div style="font-size:0.82rem;color:#64748b;">${escapeHtml(sub)}</div>
                 </div>
-                <span class="badge ${r.type}">${labelMap[r.type] || r.type}</span>
+                <div class="badges">
+                  ${catBadge}
+                  <span class="badge ${docClass}">${docLabelMap[r.type] || r.type}</span>
+                </div>
               </div>
               <div class="card-meta" style="margin-top:8px;">
                 ${d.motor ? `<div><strong>Motor N°:</strong> ${escapeHtml(d.motor)}</div>` : ''}
@@ -870,39 +1001,72 @@
       }).join('');
     }
 
-    function openNewModal() {
+    /* === MODAL Y FORMULARIOS === */
+    function openNewModal(category = 'auto') {
       editingId = null;
-      document.getElementById('modalTitle').textContent = 'Cargar Nuevo Vehículo / Planilla';
+      currentModalCategory = category;
+      document.getElementById('modalTitle').textContent = category === 'moto' ? 'Nuevo Registro — Moto' : 'Nuevo Registro — Auto';
+      document.getElementById('modalCatSwitch').style.display = 'grid';
       document.getElementById('formTabs').style.display = 'grid';
-      currentFormType = 'auto';
-      updateTabButtons();
-      renderFormFields('auto', {});
+      updateModalCategoryUI();
+      currentFormType = category === 'moto' ? 'moto' : 'auto';
+      renderFormTabs();
+      renderFormFields(currentFormType, {});
       document.getElementById('formModal').classList.add('open');
+    }
+
+    function switchModalCategory(cat) {
+      currentModalCategory = cat;
+      document.getElementById('modalTitle').textContent = cat === 'moto' ? 'Nuevo Registro — Moto' : 'Nuevo Registro — Auto';
+      currentFormType = cat === 'moto' ? 'moto' : 'auto';
+      updateModalCategoryUI();
+      renderFormTabs();
+      renderFormFields(currentFormType, {});
+    }
+
+    function updateModalCategoryUI() {
+      document.getElementById('btnCatAuto').classList.toggle('active', currentModalCategory === 'auto');
+      document.getElementById('btnCatMoto').classList.toggle('active', currentModalCategory === 'moto');
+    }
+
+    function renderFormTabs() {
+      const tabsEl = document.getElementById('formTabs');
+      const items = currentModalCategory === 'auto'
+        ? [
+            { type: 'auto', label: 'Inventario de Automotor (2026)' },
+            { type: 'anexo', label: 'Anexo "A" 2026 (Auto)' }
+          ]
+        : [
+            { type: 'moto', label: 'Inventario de Motovehículo (2026)' },
+            { type: 'anexo', label: 'Anexo "A" 2026 (Moto)' },
+            { type: 'nota', label: 'Nota de Ingreso de Cuadro' }
+          ];
+
+      tabsEl.innerHTML = items.map(it =>
+        `<button type="button" class="tab-btn ${currentFormType === it.type ? 'active' : ''}" onclick="switchFormType('${it.type}')">${it.label}</button>`
+      ).join('');
+    }
+
+    function switchFormType(type) {
+      currentFormType = type;
+      renderFormTabs();
+      renderFormFields(type, {});
     }
 
     function editRecord(id) {
       const rec = records.find(r => r.id === id);
       if (!rec) return;
       editingId = id;
+      currentModalCategory = rec.category || ((rec.type === 'moto' || rec.type === 'nota') ? 'moto' : 'auto');
       currentFormType = rec.type;
-      document.getElementById('modalTitle').textContent = 'Editar Registro';
+      document.getElementById('modalTitle').textContent = `Editar Registro (${currentModalCategory === 'moto' ? 'Moto' : 'Auto'})`;
+      document.getElementById('modalCatSwitch').style.display = 'none';
       document.getElementById('formTabs').style.display = 'none';
       renderFormFields(rec.type, rec.data || {});
       document.getElementById('formModal').classList.add('open');
     }
 
     function closeModal() { document.getElementById('formModal').classList.remove('open'); }
-
-    function switchFormType(type) {
-      currentFormType = type;
-      updateTabButtons();
-      renderFormFields(type, {});
-    }
-
-    function updateTabButtons() {
-      const types = ['auto','moto','anexo','nota'];
-      document.querySelectorAll('#formTabs .tab-btn').forEach((btn, i) => btn.classList.toggle('active', types[i] === currentFormType));
-    }
 
     function makeCheckTable(prefix, items, data) {
       return `<table class="planilla"><thead><tr><th>Descripción</th><th class="chk">SI</th><th class="chk">NO</th><th style="width:45px;">Cant.</th></tr></thead><tbody>
@@ -921,7 +1085,7 @@
 
       if (type === 'auto') {
         form.innerHTML = `
-          <div class="section-title">Policía de la Provincia de Córdoba - Inventario de Automotor (2026)</div>
+          <div class="section-title">Policía de la Provincia de Córdoba — Inventario de Automotor (2026)</div>
           <div class="form-grid">
             <div class="field"><label>Vehículo Tipo</label><input name="vehiculo_tipo" value="${v('vehiculo_tipo')}" /></div>
             <div class="field"><label>Marca</label><input name="marca" value="${v('marca')}" /></div>
@@ -950,7 +1114,7 @@
             return `<tr><td class="chk"><input type="radio" name="${k}" value="B" ${data[k]==='B'?'checked':''}/></td><td class="chk"><input type="radio" name="${k}" value="R" ${data[k]==='R'?'checked':''}/></td><td class="chk"><input type="radio" name="${k}" value="M" ${data[k]==='M'?'checked':''}/></td><td>${item}</td></tr>`;
           }).join('')}</tbody></table>`).join('')}</div>
           <div class="section-title">Neumáticos</div>
-          <div class="table-wrap"><table class="planilla"><thead><tr><th>Descripción</th><th>Taza</th><th>Llantas Tipo</th><th>Cubierta Marca</th><th>Estado</th><th>Medida</th></tr></thead><tbody>
+          <div class="table-wrap"><table class="planilla"><thead><tr><th>Descripción</th><th>Taza (Si o No)</th><th>Llantas Tipo</th><th>Cubierta Marca</th><th>Estado</th><th>Medida</th></tr></thead><tbody>
             ${AUTO_RUEDAS.map(r => {
               const k = `aru_${slug(r)}`;
               return `<tr><td>${r}</td><td><input type="text" name="${k}_taza" value="${v(k+'_taza')}"/></td><td><input type="text" name="${k}_llanta" value="${v(k+'_llanta')}"/></td><td><input type="text" name="${k}_marca" value="${v(k+'_marca')}"/></td><td><input type="text" name="${k}_estado" value="${v(k+'_estado')}"/></td><td><input type="text" name="${k}_medida" value="${v(k+'_medida')}"/></td></tr>`;
@@ -975,13 +1139,13 @@
             <div class="field"><label>Unidad Judicial</label><input name="unidad_judicial" value="${v('unidad_judicial')}" /></div>
             <div class="field"><label>Causa</label><input name="causa" value="${v('causa')}" /></div>
             <div class="field"><label>RUV</label><input name="ruv" value="${v('ruv')}" /></div>
-            <div class="field"><label>Quien Entrega</label><input name="entrega" value="${v('entrega')}" /></div>
-            <div class="field"><label>Quien Recibe</label><input name="recibe" value="${v('recibe')}" /></div>
+            <div class="field"><label>Firma Quien Entrega (Nombre / DNI)</label><input name="entrega" value="${v('entrega')}" /></div>
+            <div class="field"><label>Firma Quien Recibe (Nombre / DNI)</label><input name="recibe" value="${v('recibe')}" /></div>
           </div>
         `;
       } else if (type === 'moto') {
         form.innerHTML = `
-          <div class="section-title">Policía de la Provincia de Córdoba - Inventario de Motovehículo 2026</div>
+          <div class="section-title">Policía de la Provincia de Córdoba — Inventario de Motovehículo 2026</div>
           <div class="form-grid">
             <div class="field"><label>Marca</label><input name="marca" value="${v('marca')}" /></div>
             <div class="field"><label>Modelo</label><input name="modelo" value="${v('modelo')}" /></div>
@@ -1008,7 +1172,7 @@
         `;
       } else if (type === 'anexo') {
         form.innerHTML = `
-          <div class="section-title">ANEXO "A" 2026 - Vehículo Secuestrado en Causa Judicial / Contravencional</div>
+          <div class="section-title">ANEXO "A" 2026 — Vehículo Secuestrado en Causa Judicial / Contravencional (${currentModalCategory === 'moto' ? 'MOTO' : 'AUTO'})</div>
           <div class="form-grid">
             <div class="field"><label>Unidad Judicial</label><input name="unidad_judicial" value="${v('unidad_judicial')}" /></div>
             <div class="field"><label>Sumario N°</label><input name="sumario" value="${v('sumario')}" /></div>
@@ -1032,17 +1196,17 @@
         form.innerHTML = `
           <div class="section-title">Nota de Ingreso de Cuadro de Motocicleta</div>
           <div class="nota-box">
-            <div style="text-align:right;margin-bottom:12px;">CÓRDOBA, <input class="nota-inline" style="width:45px;" name="dia" value="${v('dia')}"/> de <input class="nota-inline" style="width:110px;" name="mes" value="${v('mes')}"/> de 2026</div>
+            <div style="text-align:right;margin-bottom:12px;">CORDOBA, <input class="nota-inline" style="width:45px;" name="dia" value="${v('dia')}"/> de <input class="nota-inline" style="width:110px;" name="mes" value="${v('mes')}"/> de 2026</div>
             <div style="text-align:right;margin-bottom:16px;text-decoration:underline;font-weight:700;">OBJETO: SOLICITAR</div>
-            <div style="font-weight:700;margin-bottom:12px;">SEÑOR JEFE DEPÓSITO JUDICIAL N°2<br/>S________/________D</div>
-            <p style="margin-bottom:12px;">1. Por la presente me dirijo a Ud. a los fines de SOLICITAR, quiera tener a bien y por su intermedio ante quien corresponda autorice el INGRESO DE UN (01) CUADRO DE MOTOCICLETA en calidad de secuestro a su depósito detallando el mismo:<br/><strong>N° DE SUMARIO:</strong> <input class="nota-inline" style="width:160px;" name="sumario" value="${v('sumario')}"/></p>
+            <div style="font-weight:700;margin-bottom:12px;">SEÑOR JEFE DEPOSITO JUDICIAL N°2<br/>S________/________D</div>
+            <p style="margin-bottom:12px;">1. Por la presente me dirijo a Ud. a los fines de SOLICITAR, quiera tener a bien y por su intermedio ante quien corresponda autorice el INGRESO DE UN (01) CUADRO DE MOTOCICLETA en calidad secuestro a su depósito detallando el mismo:<br/><strong>N° DE SUMARIO:</strong> <input class="nota-inline" style="width:160px;" name="sumario" value="${v('sumario')}"/></p>
             <div class="form-grid" style="margin:12px 0;">
               <div class="field"><label>Marca</label><input name="marca" value="${v('marca')}"/></div>
               <div class="field"><label>Modelo</label><input name="modelo" value="${v('modelo')}"/></div>
               <div class="field"><label>Color</label><input name="color" value="${v('color')}"/></div>
               <div class="field"><label>Cuadro N°</label><input name="cuadro_nro" value="${v('cuadro_nro')}"/></div>
             </div>
-            <p style="margin-bottom:10px;">2. Cabe aclarar que el Ayte. Fiscal de la Unidad Judicial <input class="nota-inline" style="width:110px;" name="unidad_judicial" value="${v('unidad_judicial')}"/> (Ayudante Fiscal: <input class="nota-inline" style="width:150px;" name="ayudante_fiscal" value="${v('ayudante_fiscal')}"/>) no firmó dicho oficio ante la premura del caso.</p>
+            <p style="margin-bottom:10px;">2. Cabe aclarar que el Ayte. Fiscal de la Unidad Judicial <input class="nota-inline" style="width:110px;" name="unidad_judicial" value="${v('unidad_judicial')}"/> (Ayudante Fiscal: <input class="nota-inline" style="width:150px;" name="ayudante_fiscal" value="${v('ayudante_fiscal')}"/>) no firmó dicho oficio ante la premura del caso. Asimismo, lo solicitado es en virtud de que en esta Dependencia a mi cargo no contamos con espacio físico para mantener el alojamiento por un período prolongado, por tal motivo se arbitran los medios de movilidad necesarios para el correcto traslado.</p>
             <p>3.- A su conocimiento y demás efectos que estime corresponder.</p>
           </div>
         `;
@@ -1058,7 +1222,13 @@
         const idx = records.findIndex(r => r.id === editingId);
         if (idx !== -1) records[idx].data = dataObj;
       } else {
-        records.unshift({ id: 'reg_' + Date.now(), type: currentFormType, data: dataObj, createdAt: new Date().toISOString() });
+        records.unshift({
+          id: 'reg_' + Date.now(),
+          category: currentModalCategory,
+          type: currentFormType,
+          data: dataObj,
+          createdAt: new Date().toISOString()
+        });
       }
       saveStorage(records);
       renderList();
@@ -1072,13 +1242,22 @@
       renderList();
     }
 
+    /* === GENERACIÓN COMPLETA PARA WORD (.DOC) E IMPRESIÓN A4 === */
     function printCheckTable(prefix, items, data) {
-      return `<table border="1" cellspacing="0" cellpadding="2" style="width:100%;border-collapse:collapse;font-size:9.5px;"><thead><tr><th>Descripción</th><th>SI</th><th>NO</th><th>Cant.</th></tr></thead><tbody>
-        ${items.map(item => {
-          const k = `${prefix}_${slug(item)}`;
-          return `<tr><td>${item}</td><td align="center">${data[k]==='SI'?'X':''}</td><td align="center">${data[k]==='NO'?'X':''}</td><td align="center">${escapeHtml(data[`${k}_cant`]||'')}</td></tr>`;
-        }).join('')}
-      </tbody></table>`;
+      return `<table border="1" cellspacing="0" cellpadding="2" style="width:100%;border-collapse:collapse;font-size:8.5pt;">
+        <thead><tr style="background:#f1f5f9;"><th>DESCRIPCION</th><th style="width:22px;">SI</th><th style="width:22px;">NO</th><th style="width:32px;">CANT.</th></tr></thead>
+        <tbody>
+          ${items.map(item => {
+            const k = `${prefix}_${slug(item)}`;
+            return `<tr>
+              <td>${item}</td>
+              <td align="center">${data[k]==='SI'?'X':''}</td>
+              <td align="center">${data[k]==='NO'?'X':''}</td>
+              <td align="center">${escapeHtml(data[`${k}_cant`]||'')}</td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      </table>`;
     }
 
     function buildDocumentHtml(rec) {
@@ -1087,13 +1266,21 @@
 
       if (rec.type === 'nota') {
         return `
-          <div style="font-family:Calibri,Arial,sans-serif;font-size:12pt;line-height:1.6;padding:24px;">
-            <div style="text-align:right;margin-bottom:16px;">CÓRDOBA, ${v('dia')||'____'} de ${v('mes')||'__________'} de 2026</div>
-            <div style="text-align:right;text-decoration:underline;font-weight:bold;margin-bottom:20px;">OBJETO: SOLICITAR</div>
-            <div style="font-weight:bold;margin-bottom:16px;">SEÑOR JEFE DEPÓSITO JUDICIAL N°2<br/>S________/________D</div>
-            <p>1. Por la presente me dirijo a Ud. a los fines de SOLICITAR, quiera tener a bien y por su intermedio ante quien corresponda autorice el INGRESO DE UN (01) CUADRO DE MOTOCICLETA en calidad de secuestro a su depósito detallando el mismo:<br/><b>N° DE SUMARIO:</b> ${v('sumario')}</p>
-            <p style="margin-left:12px;"><b>DATOS DEL CUADRO:</b><br/>MARCA: ${v('marca')}<br/>MODELO: ${v('modelo')}<br/>COLOR: ${v('color')}<br/>CUADRO N°: ${v('cuadro_nro')}</p>
-            <p>2. Cabe aclarar que el Ayte. Fiscal de la Unidad Judicial ${v('unidad_judicial')} (Ayudante Fiscal: ${v('ayudante_fiscal')}) no firmó dicho oficio ante la premura del caso.</p>
+          <div style="font-family:Calibri,Arial,sans-serif;font-size:11.5pt;line-height:1.65;padding:24px;">
+            <div style="text-align:right;margin-bottom:18px;">CORDOBA, ${v('dia')||'____'} de ${v('mes')||'____________'} de 2026</div>
+            <div style="text-align:right;text-decoration:underline;font-weight:bold;margin-bottom:22px;">OBJETO: SOLICITAR</div>
+            <div style="font-weight:bold;margin-bottom:18px;">SEÑOR JEFE DEPOSITO JUDICIAL N°2<br/>S________/________D</div>
+            <p>1. Por la presente me dirijo a Ud. a los fines de SOLICITAR, quiera tener a bien y por su intermedio ante quien corresponda autorice el INGRESO DE UN (01) CUADRO DE MOTOCICLETA en calidad secuestro a su depósito detallando el mismo:<br/>
+            <b>N° DE SUMARIO:</b> ${v('sumario')}</p>
+            <p style="margin:14px 0 14px 12px;">
+              <b>DATOS DEL CUADRO:</b><br/>
+              MARCA: ${v('marca')}<br/>
+              MODELO: ${v('modelo')}<br/>
+              COLOR: ${v('color')}<br/>
+              CUADRO N°: ${v('cuadro_nro')}
+            </p>
+            <p style="border-bottom:1px solid #000;padding-bottom:4px;margin-bottom:14px;"><b>CUADRO N°:</b> ${v('cuadro_nro')}</p>
+            <p>2. Cabe aclarar que el Ayte. Fiscal de la Unidad Judicial ${v('unidad_judicial')} (Ayudante Fiscal: ${v('ayudante_fiscal')}) no firmó dicho oficio ante la premura del caso. Asimismo, lo solicitado es en virtud de que en esta Dependencia a mi cargo no contamos con espacio físico para mantener el alojamiento por un período prolongado, por tal motivo se arbitran los medios de movilidad necesarios para el correcto traslado.</p>
             <p>3.- A su conocimiento y demás efectos que estime corresponder.</p>
           </div>`;
       }
@@ -1101,53 +1288,212 @@
       if (rec.type === 'anexo') {
         return `
           <div style="font-family:Calibri,Arial,sans-serif;padding:18px;">
-            <h2 style="text-align:center;margin:0 0 6px;">DEPÓSITO DISTRITO XII — ANEXO "A" 2026</h2>
-            <p style="text-align:center;font-weight:bold;">VEHÍCULO SECUESTRADO EN CAUSA JUDICIAL / CONTRAVENCIONAL</p>
-            <table border="1" cellspacing="0" cellpadding="5" style="width:100%;border-collapse:collapse;font-size:10.5pt;">
+            <h2 style="text-align:center;text-decoration:underline;margin:0 0 6px;">ANEXO "A" 2026</h2>
+            <p style="text-align:center;font-weight:bold;margin:0 0 10px;">VEHICULO SECUESTRADO EN CAUSA JUDICIAL/ CONTRAVENCIONAL</p>
+            <table border="1" cellspacing="0" cellpadding="6" style="width:100%;border-collapse:collapse;font-size:10.5pt;">
               <tr><td><b>UNIDAD JUDICIAL:</b> ${v('unidad_judicial')}</td></tr>
               <tr><td><b>SUMARIO N°:</b> ${v('sumario')}</td></tr>
               <tr><td><b>FECHA:</b> ${v('fecha_documento')}</td></tr>
               <tr><td><b>SUMARIANTE:</b> ${v('sumariante')}</td></tr>
-              <tr><th style="background:#eee;">DATOS DEL VEHÍCULO</th></tr>
+              <tr><th style="background:#f1f5f9;text-align:center;">DATOS DEL VEHICULO:</th></tr>
               <tr><td><b>MODELO:</b> ${v('modelo')}</td></tr>
               <tr><td><b>DOMINIO:</b> ${v('dominio')}</td></tr>
               <tr><td><b>MOTOR N°:</b> ${v('motor')}</td></tr>
-              <tr><td><b>CHASIS / BASTIDOR N°:</b> ${v('chasis')}</td></tr>
+              <tr><td><b>CHASIS/BASTIDOR N°:</b> ${v('chasis')}</td></tr>
               <tr><td><b>COLOR:</b> ${v('color')}</td></tr>
               <tr><td><b>INFORME TÉCNICO NUMÉRICO:</b> ${v('informe_tecnico')}</td></tr>
               <tr><td><b>REVENIDO QUÍMICO:</b> ${v('revenido_quimico')}</td></tr>
-              <tr><td><b>RESULTADO / OBSERVACIONES:</b> ${v('resultado_obs')}</td></tr>
+              <tr><td><b>RESULTADO/OBSERVACIONES:</b> ${v('resultado_obs')}</td></tr>
               <tr><td><b>FECHA DEL SECUESTRO:</b> ${v('fecha_secuestro')}</td></tr>
               <tr><td><b>MAGISTRADO INTERVINIENTE:</b> ${v('magistrado')}</td></tr>
               <tr><td><b>COMISARÍA QUE TRASLADA:</b> ${v('comisaria_traslada')}</td></tr>
-              <tr><td><b>OBSERVACIONES:</b> ${v('observaciones')}</td></tr>
+              <tr><td style="min-height:60px;"><b>OBSERVACIONES:</b> ${v('observaciones')}</td></tr>
             </table>
           </div>`;
       }
 
       if (rec.type === 'moto') {
         return `
-          <div style="font-family:Calibri,Arial,sans-serif;padding:12px;">
-            <h2 style="text-align:center;margin:0 0 8px;">DEPÓSITO DISTRITO XII — INVENTARIO DE MOTOVEHÍCULO 2026</h2>
-            <p style="font-size:10pt;"><b>MARCA:</b> ${v('marca')} | <b>MODELO:</b> ${v('modelo')} | <b>DOMINIO:</b> ${v('dominio')} | <b>MOTOR:</b> ${v('motor')} | <b>BASTIDOR:</b> ${v('bastidor')} | <b>COLOR:</b> ${v('color')} | <b>SUMARIO:</b> ${v('sumario')}</p>
-            <table style="width:100%;border-collapse:collapse;"><tr>
-              <td style="vertical-align:top;padding-right:4px;">${printCheckTable('mg1', MOTO_GEN_1, d)}</td>
-              <td style="vertical-align:top;padding-left:4px;">${printCheckTable('mg2', MOTO_GEN_2, d)}</td>
-            </tr></table>
+          <div style="font-family:Calibri,Arial,sans-serif;padding:10px;">
+            <div style="font-weight:bold;font-size:9.5pt;">POLICIA DE LA PROVINCIA CORDOBA</div>
+            <h2 style="text-align:center;text-decoration:underline;margin:4px 0 8px;font-size:12pt;">INVENTARIO DE MOTOVEHICULO 2026</h2>
+            <table border="0" cellspacing="0" cellpadding="2" style="width:100%;font-size:9pt;margin-bottom:6px;">
+              <tr>
+                <td><b>MARCA:</b> ${v('marca')}</td>
+                <td><b>MODELO:</b> ${v('modelo')}</td>
+                <td><b>TIPO:</b> ${v('vehiculo_tipo')||'MOTOCICLETA'}</td>
+              </tr>
+              <tr>
+                <td><b>DOMINIO:</b> ${v('dominio')}</td>
+                <td><b>COLOR:</b> ${v('color')}</td>
+                <td><b>REMOLCADO/EN MARCHA:</b> ${v('marcha_remolcado')}</td>
+              </tr>
+              <tr>
+                <td><b>MOTOR N°:</b> ${v('motor')}</td>
+                <td><b>BASTIDOR:</b> ${v('bastidor')}</td>
+                <td><b>ESTADO:</b> ${v('estado_general')}</td>
+              </tr>
+              <tr>
+                <td><b>SUMARIO N°:</b> ${v('sumario')}</td>
+                <td><b>CAUSA:</b> ${v('causa')}</td>
+                <td><b>MAG. INTVTE.:</b> ${v('magistrado')}</td>
+              </tr>
+            </table>
+
+            <div style="text-align:center;font-weight:bold;font-size:9.5pt;margin:6px 0 4px;">CONJUNTO GENERAL</div>
+            <table style="width:100%;border-collapse:collapse;">
+              <tr>
+                <td style="width:50%;vertical-align:top;padding-right:3px;">${printCheckTable('mg1', MOTO_GEN_1, d)}</td>
+                <td style="width:50%;vertical-align:top;padding-left:3px;">${printCheckTable('mg2', MOTO_GEN_2, d)}</td>
+              </tr>
+            </table>
+
+            <div style="text-align:center;font-weight:bold;font-size:9.5pt;margin:10px 0 4px;">NEUMATICOS</div>
+            <table border="1" cellspacing="0" cellpadding="3" style="width:100%;border-collapse:collapse;font-size:8.5pt;">
+              <thead><tr style="background:#f1f5f9;"><th>DESCRIPCION</th><th>LLANTAS TIPO</th><th>MARCA CUBIERTAS</th><th>ESTADO</th><th>MEDIDA</th></tr></thead>
+              <tbody>
+                ${['Rueda Delantera','Rueda Trasera'].map(r => {
+                  const k = `mru_${slug(r)}`;
+                  return `<tr><td>${r}</td><td>${v(k+'_llanta')}</td><td>${v(k+'_marca')}</td><td>${v(k+'_estado')}</td><td>${v(k+'_medida')}</td></tr>`;
+                }).join('')}
+              </tbody>
+            </table>
           </div>`;
       }
 
+      /* INVENTARIO DE AUTOMOTOR (2026) — COMPLETO */
       return `
-        <div style="font-family:Calibri,Arial,sans-serif;padding:12px;">
-          <h2 style="text-align:center;margin:0 0 8px;">DEPÓSITO DISTRITO XII — INVENTARIO DE AUTOMOTOR (2026)</h2>
-          <p style="font-size:10pt;"><b>TIPO:</b> ${v('vehiculo_tipo')} | <b>MARCA:</b> ${v('marca')} | <b>MODELO:</b> ${v('modelo')} | <b>DOMINIO:</b> ${v('dominio')} | <b>MOTOR:</b> ${v('motor')} | <b>CHASIS:</b> ${v('chasis')} | <b>COLOR:</b> ${v('color')}</p>
-          <table style="width:100%;border-collapse:collapse;"><tr>
-            <td style="vertical-align:top;padding-right:3px;">${printCheckTable('am1', AUTO_MOTRIZ_1, d)}</td>
-            <td style="vertical-align:top;padding:0 3px;">${printCheckTable('am2', AUTO_MOTRIZ_2, d)}</td>
-            <td style="vertical-align:top;padding-left:3px;">${printCheckTable('am3', AUTO_MOTRIZ_3, d)}</td>
-          </tr></table>
-          <p style="margin-top:8px;font-size:10pt;"><b>OTRAS NOVEDADES:</b> ${v('otras_novedades')}</p>
-          <p style="font-size:10pt;"><b>SUMARIO:</b> ${v('sumario')} | <b>FISCALÍA:</b> ${v('fiscalia')} | <b>U. JUDICIAL:</b> ${v('unidad_judicial')} | <b>CAUSA:</b> ${v('causa')}</p>
+        <div style="font-family:Calibri,Arial,sans-serif;padding:8px;">
+          <div style="font-weight:bold;font-size:9pt;">POLICIA DE LA PROVINCIA CORDOBA</div>
+          <h2 style="text-align:center;text-decoration:underline;margin:3px 0 6px;font-size:11.5pt;">INVENTARIO DE AUTOMOTOR (2026)</h2>
+          <table border="0" cellspacing="0" cellpadding="2" style="width:100%;font-size:8.8pt;margin-bottom:4px;">
+            <tr>
+              <td><b>VEHÍCULO TIPO:</b> ${v('vehiculo_tipo')}</td>
+              <td><b>MARCA:</b> ${v('marca')}</td>
+              <td><b>MOTOR N°:</b> ${v('motor')}</td>
+            </tr>
+            <tr>
+              <td><b>DOMINIO:</b> ${v('dominio')}</td>
+              <td><b>MODELO:</b> ${v('modelo')}</td>
+              <td><b>CHASIS N°:</b> ${v('chasis')}</td>
+            </tr>
+            <tr>
+              <td><b>ESTADO GENERAL:</b> ${v('estado_general')}</td>
+              <td><b>COLOR:</b> ${v('color')}</td>
+              <td><b>EN MARCHA O REMOLCADO:</b> ${v('marcha_remolcado')}</td>
+            </tr>
+          </table>
+
+          <div style="text-align:center;font-weight:bold;font-size:9pt;margin:5px 0 2px;">CONJUNTO MOTRIZ</div>
+          <table style="width:100%;border-collapse:collapse;">
+            <tr>
+              <td style="width:33.3%;vertical-align:top;padding-right:2px;">${printCheckTable('am1', AUTO_MOTRIZ_1, d)}</td>
+              <td style="width:33.3%;vertical-align:top;padding:0 2px;">${printCheckTable('am2', AUTO_MOTRIZ_2, d)}</td>
+              <td style="width:33.3%;vertical-align:top;padding-left:2px;">${printCheckTable('am3', AUTO_MOTRIZ_3, d)}</td>
+            </tr>
+          </table>
+
+          <div style="text-align:center;font-weight:bold;font-size:9pt;margin:6px 0 2px;">DATOS EQUIPO DE G.N.C.</div>
+          <table border="1" cellspacing="0" cellpadding="2" style="width:100%;border-collapse:collapse;font-size:8.2pt;">
+            <thead><tr style="background:#f1f5f9;"><th>Elementos</th><th>Marca</th><th>Numero</th><th>Observaciones</th></tr></thead>
+            <tbody>
+              ${['Regulador','Cilindro 1','Cilindro 2'].map(el => {
+                const k = `gnc_${slug(el)}`;
+                return `<tr><td>${el}</td><td>${v(k+'_marca')}</td><td>${v(k+'_num')}</td><td>${v(k+'_obs')}</td></tr>`;
+              }).join('')}
+            </tbody>
+          </table>
+
+          <div style="text-align:center;font-weight:bold;font-size:9pt;margin:6px 0 2px;">PARTE INTERIOR</div>
+          <table style="width:100%;border-collapse:collapse;">
+            <tr>
+              <td style="width:33.3%;vertical-align:top;padding-right:2px;">${printCheckTable('ai1', AUTO_INT_1, d)}</td>
+              <td style="width:33.3%;vertical-align:top;padding:0 2px;">${printCheckTable('ai2', AUTO_INT_2, d)}</td>
+              <td style="width:33.3%;vertical-align:top;padding-left:2px;">${printCheckTable('ai3', AUTO_INT_3, d)}</td>
+            </tr>
+          </table>
+
+          <div style="text-align:center;font-weight:bold;font-size:9pt;margin:6px 0 2px;">LATERALES ESTADO (B=Bueno R=Regular M=Malo)</div>
+          <table style="width:100%;border-collapse:collapse;">
+            <tr>
+              ${AUTO_LATERALES.map((group, gi) => `
+                <td style="width:33.3%;vertical-align:top;padding:0 2px;">
+                  <table border="1" cellspacing="0" cellpadding="2" style="width:100%;border-collapse:collapse;font-size:8.2pt;">
+                    <thead><tr style="background:#f1f5f9;"><th style="width:18px;">B</th><th style="width:18px;">R</th><th style="width:18px;">M</th><th>DESCRIPCION</th></tr></thead>
+                    <tbody>
+                      ${group.map(item => {
+                        const k = `lat_${gi}_${slug(item)}`;
+                        return `<tr>
+                          <td align="center">${d[k]==='B'?'X':''}</td>
+                          <td align="center">${d[k]==='R'?'X':''}</td>
+                          <td align="center">${d[k]==='M'?'X':''}</td>
+                          <td>${item}</td>
+                        </tr>`;
+                      }).join('')}
+                    </tbody>
+                  </table>
+                </td>
+              `).join('')}
+            </tr>
+          </table>
+
+          <div style="text-align:center;font-weight:bold;font-size:9pt;margin:6px 0 2px;">NEUMATICOS</div>
+          <table border="1" cellspacing="0" cellpadding="2" style="width:100%;border-collapse:collapse;font-size:8.2pt;">
+            <thead><tr style="background:#f1f5f9;"><th>DESCRIPCION</th><th>TAZA (Si o No)</th><th>LLANTAS TIPO</th><th>CUBIERTA MARCA</th><th>ESTADO</th><th>MEDIDA</th></tr></thead>
+            <tbody>
+              ${AUTO_RUEDAS.map(r => {
+                const k = `aru_${slug(r)}`;
+                return `<tr><td>${r}</td><td>${v(k+'_taza')}</td><td>${v(k+'_llanta')}</td><td>${v(k+'_marca')}</td><td>${v(k+'_estado')}</td><td>${v(k+'_medida')}</td></tr>`;
+              }).join('')}
+            </tbody>
+          </table>
+
+          <div style="text-align:center;font-weight:bold;font-size:9pt;margin:6px 0 2px;">PARTE EXTERNA</div>
+          <table style="width:100%;border-collapse:collapse;">
+            <tr>
+              <td style="width:33.3%;vertical-align:top;padding-right:2px;">${printCheckTable('ae1', AUTO_EXT_1, d)}</td>
+              <td style="width:33.3%;vertical-align:top;padding:0 2px;">${printCheckTable('ae2', AUTO_EXT_2, d)}</td>
+              <td style="width:33.3%;vertical-align:top;padding-left:2px;">${printCheckTable('ae3', AUTO_EXT_3, d)}</td>
+            </tr>
+          </table>
+
+          <table style="width:100%;border-collapse:collapse;margin-top:6px;">
+            <tr>
+              <td style="width:45%;vertical-align:top;padding-right:4px;">
+                <div style="text-align:center;font-weight:bold;font-size:9pt;margin-bottom:2px;">ACCESORIOS</div>
+                ${printCheckTable('acc', AUTO_ACCESORIOS, d)}
+              </td>
+              <td style="width:55%;vertical-align:top;padding-left:4px;">
+                <div style="text-align:center;font-weight:bold;font-size:9pt;margin-bottom:2px;">EQUIPO DE AUDIO</div>
+                <table border="1" cellspacing="0" cellpadding="2" style="width:100%;border-collapse:collapse;font-size:8.2pt;">
+                  <thead><tr style="background:#f1f5f9;"><th>DESCRIPCION</th><th>MARCA</th><th>NUMERO</th></tr></thead>
+                  <tbody>
+                    ${AUTO_AUDIO.map(a => {
+                      const k = `aud_${slug(a)}`;
+                      return `<tr><td>${a}</td><td>${v(k+'_marca')}</td><td>${v(k+'_num')}</td></tr>`;
+                    }).join('')}
+                  </tbody>
+                </table>
+              </td>
+            </tr>
+          </table>
+
+          <div style="text-align:center;font-weight:bold;font-size:9pt;margin:6px 0 2px;">OTRAS NOVEDADES</div>
+          <div style="border:1px solid #000;min-height:36px;padding:4px;font-size:8.5pt;margin-bottom:6px;">${v('otras_novedades')}</div>
+
+          <div style="font-size:8.5pt;margin-top:6px;">
+            <b>Sumario Nro.:</b> ${v('sumario')} &nbsp;|&nbsp;
+            <b>Fiscalía Interviniente:</b> ${v('fiscalia')} &nbsp;|&nbsp;
+            <b>Unidad Judicial:</b> ${v('unidad_judicial')} &nbsp;|&nbsp;
+            <b>Causa:</b> ${v('causa')} &nbsp;|&nbsp;
+            <b>RUV:</b> ${v('ruv')}
+          </div>
+          <table style="width:100%;margin-top:24px;font-size:8.5pt;">
+            <tr>
+              <td align="center" style="width:50%;">_________________________________<br/>Firma Quien Entrega<br/>${v('entrega')}</td>
+              <td align="center" style="width:50%;">_________________________________<br/>Firma Quien Recibe<br/>${v('recibe')}</td>
+            </tr>
+          </table>
         </div>`;
     }
 
@@ -1161,7 +1507,7 @@
       const a = document.createElement('a');
       const dom = (rec.data?.dominio || rec.data?.cuadro_nro || rec.type).replace(/[^a-zA-Z0-9_-]/g, '_');
       a.href = url;
-      a.download = `DistritoXII_${rec.type}_${dom}.doc`;
+      a.download = `DistritoXII_${rec.category}_${rec.type}_${dom}.doc`;
       document.body.appendChild(a);
       a.click();
       if (a.parentNode) a.parentNode.removeChild(a);
