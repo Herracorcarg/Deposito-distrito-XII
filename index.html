@@ -816,7 +816,7 @@
     const AUTO_EXT_2 = ["Antena Eléctrica","Ventiletes","Faros Alta / Baja","Paragolpes Delantero","Enganche","Cerraduras de Puertas","Capot","Tren Trasero","Vidrios Puertas Traseras"];
     const AUTO_EXT_3 = ["Parabrisas","Esc. Limpia Parabrisas","Esc. Limpia Luneta","Paragolpes Trasero","Grilla","Cerradura de Baúl","Silenciador","Espejos Retrovisores","Jaula Antivuelco"];
     const AUTO_ACCESORIOS = ["Llave de Ruedas","Gato Meco / Hidraulico"];
-    const AUTO_AUDIO = ["Pasa cassette con/sin Radio Comercial","Reproductor de CD"];
+    const AUTO_AUDIO = ["Pasa cassette con/sin Radio Comercial","Reproductor de CD","Otros dispositivos"];
     const MOTO_GEN_1 = ["Rueda delantera","Guardabarros delanteros","Suspensión delantera","Canasto","Freno delantero","Óptica alta y baja","Manubrio","Llave de contacto","Relojes adicionales","Instrumental de tablero","Palanca de freno","Acelerador","Llave de luces","Botón de arranque","Pulsador de bocina","Cachas","Cable de freno","Guiños delanteros","Espejo retrovisor","Tanque de combustible","Tapa de tanque de combustible","Block","Varilla medidora de aceite","Batería","Bujías","Cable de bujías"];
     const MOTO_GEN_2 = ["Bobina","Bocina","Filtro de aire","Radiador","Carburador/inyección","Caja de velocidad","Embrague","Pedal de cambio de marcha","Caño de escape","Pedal de freno","Corona","Cubrecadena","Posapies","Pie de apoyo o caballete","Asiento","Parrilla","Compartimiento para objetos","Freno Trasero","Suspensión trasera","Guardabarros trasero","Rueda trasera","Piñón","Luz trasera","Guiños traseros","Valija","Placas patentes"];
 
@@ -930,7 +930,15 @@
       </tbody></table>`;
     }
 
-    function anexoAndNotaFieldsHtml(v) {
+    function anexoAndNotaFieldsHtml(v, type) {
+      const notaExtra = type === 'moto'
+        ? `<p style="margin-bottom:8px;">Unidad de la Nota (punto 2): <input class="nota-inline" style="width:180px;" name="unidad_nota" value="${v('unidad_nota') || v('unidad_judicial')}" placeholder="Ej. N° 12"/></p>`
+        : `<div class="form-grid" style="margin-bottom:8px;">
+             <div class="field"><label>Ayudante Fiscal (Nota)</label><input name="ayudante_fiscal" value="${v('ayudante_fiscal')}" /></div>
+             <div class="field"><label>Unidad Judicial (Nota)</label><input name="unidad_nota" value="${v('unidad_nota') || v('unidad_judicial')}" /></div>
+             <div class="field"><label>Jefe de Dependencia (Firma)</label><input name="jefe_dependencia" value="${v('jefe_dependencia') || 'CRIO. TEC. SUP. GONZALO FURLAN'}" /></div>
+           </div>`;
+
       return `
         <div class="section-title">Anexo "A" 2026 — Datos Judiciales / Verificación</div>
         <div class="form-grid">
@@ -948,8 +956,8 @@
         <div class="section-title">Nota — Datos de Solicitud de Ingreso</div>
         <div class="nota-box">
           <div style="text-align:right;margin-bottom:10px;">CÓRDOBA, <input class="nota-inline" style="width:45px;" name="dia" value="${v('dia')}"/> de <input class="nota-inline" style="width:110px;" name="mes" value="${v('mes')}"/> de 2026</div>
-          <p style="margin-bottom:8px;">Ayudante Fiscal de la Unidad Judicial: <input class="nota-inline" style="width:180px;" name="ayudante_fiscal" value="${v('ayudante_fiscal')}" placeholder="Dr. / Dra."/></p>
-          <p style="font-size:0.82rem;color:#475569;">Al abrir en Word (.doc) o Imprimir, salen juntas las hojas del Inventario, Anexo "A" y Nota con los datos de este vehículo.</p>
+          ${notaExtra}
+          <p style="font-size:0.82rem;color:#475569;">Al abrir en Word (.doc) o Imprimir, salen juntas las hojas del Inventario, Anexo "A" y Nota según corresponda a Automotor o Motovehículo.</p>
         </div>
       `;
     }
@@ -984,7 +992,15 @@
               return `<tr><td>${r}</td><td><input type="text" name="${k}_llanta" value="${v(k+'_llanta')}"/></td><td><input type="text" name="${k}_marca" value="${v(k+'_marca')}"/></td><td><input type="text" name="${k}_estado" value="${v(k+'_estado')}"/></td><td><input type="text" name="${k}_medida" value="${v(k+'_medida')}"/></td></tr>`;
             }).join('')}
           </tbody></table></div>
-          ${anexoAndNotaFieldsHtml(v)}
+          <div class="section-title">Observaciones y Firmas (Inventario Moto)</div>
+          <div class="field" style="margin-bottom:8px;"><label>Observaciones Inventario</label><textarea name="otras_novedades" rows="3">${v('otras_novedades')}</textarea></div>
+          <div class="form-grid">
+            <div class="field"><label>Firma Quien Entrega</label><input name="entrega" value="${v('entrega')}" /></div>
+            <div class="field"><label>DNI Entrega</label><input name="dni_entrega" value="${v('dni_entrega')}" /></div>
+            <div class="field"><label>Firma Quien Recibe</label><input name="recibe" value="${v('recibe')}" /></div>
+            <div class="field"><label>DNI Recibe</label><input name="dni_recibe" value="${v('dni_recibe')}" /></div>
+          </div>
+          ${anexoAndNotaFieldsHtml(v, 'moto')}
         `;
         return;
       }
@@ -1045,9 +1061,11 @@
           <div class="field"><label>Causa</label><input name="causa" value="${v('causa')}" /></div>
           <div class="field"><label>RUV</label><input name="ruv" value="${v('ruv')}" /></div>
           <div class="field"><label>Quien Entrega</label><input name="entrega" value="${v('entrega')}" /></div>
+          <div class="field"><label>DNI Entrega</label><input name="dni_entrega" value="${v('dni_entrega')}" /></div>
           <div class="field"><label>Quien Recibe</label><input name="recibe" value="${v('recibe')}" /></div>
+          <div class="field"><label>DNI Recibe</label><input name="dni_recibe" value="${v('dni_recibe')}" /></div>
         </div>
-        ${anexoAndNotaFieldsHtml(v)}
+        ${anexoAndNotaFieldsHtml(v, 'auto')}
       `;
     }
 
@@ -1074,7 +1092,7 @@
       renderList();
     }
 
-    /* ======= HELPERS PARA SALIDA UNIFICADA EN WORD (.DOC) E IMPRIMIR ======= */
+    /* ======= SALIDA UNIFICADA WORD (.DOC) E IMPRIMIR ======= */
     function docSectionTitle(text) {
       return `<div style="background:#e2e8f0;color:#000;border:1px solid #000;text-align:center;font-weight:bold;font-size:7.2pt;text-transform:uppercase;padding:1.5pt 3pt;margin-top:3pt;letter-spacing:0.3px;">${text}</div>`;
     }
@@ -1103,17 +1121,16 @@
       </table>`;
     }
 
-    function buildAutoPageHtml(d, v) {
+    function buildAutoInvPageHtml(d, v) {
       return `
         <div class="print-page" style="font-family:Calibri,Arial,sans-serif;color:#000;width:100%;">
           <div style="border:1.5px solid #000;background:#e2e8f0;text-align:center;padding:2pt;margin-bottom:2pt;">
             <div style="font-size:9.5pt;font-weight:bold;">POLICÍA DE LA PROVINCIA DE CÓRDOBA — DEPÓSITO DISTRITO XII</div>
             <div style="font-size:7.6pt;font-weight:bold;">INVENTARIO DE AUTOMOTOR (2026)</div>
           </div>
-
           <table border="1" cellspacing="0" cellpadding="1.5" style="width:100%;border-collapse:collapse;font-size:6.8pt;table-layout:fixed;border-color:#000;">
             <tr>
-              <td style="width:33.3%;border:1px solid #000;"><b>TIPO:</b> ${v('vehiculo_tipo')}</td>
+              <td style="width:33.3%;border:1px solid #000;"><b>VEHÍCULO TIPO:</b> ${v('vehiculo_tipo')}</td>
               <td style="width:33.3%;border:1px solid #000;"><b>MARCA:</b> ${v('marca')}</td>
               <td style="width:33.4%;border:1px solid #000;"><b>MOTOR N°:</b> ${v('motor')}</td>
             </tr>
@@ -1123,12 +1140,11 @@
               <td style="border:1px solid #000;"><b>CHASIS N°:</b> ${v('chasis')}</td>
             </tr>
             <tr>
-              <td style="border:1px solid #000;"><b>ESTADO GRAL.:</b> ${v('estado_general')}</td>
+              <td style="border:1px solid #000;"><b>ESTADO GENERAL:</b> ${v('estado_general')}</td>
               <td style="border:1px solid #000;"><b>COLOR:</b> ${v('color')}</td>
-              <td style="border:1px solid #000;"><b>MARCHA / REM.:</b> ${v('marcha_remolcado')}</td>
+              <td style="border:1px solid #000;"><b>EN MARCHA O REMOLCADO:</b> ${v('marcha_remolcado')}</td>
             </tr>
           </table>
-
           ${docSectionTitle('Conjunto Motriz')}
           <table style="width:100%;border-collapse:collapse;table-layout:fixed;">
             <tr>
@@ -1137,30 +1153,11 @@
               <td style="width:33.3%;vertical-align:top;padding-left:1.5pt;">${docCheckTable('am3', AUTO_MOTRIZ_3, d, 5.9)}</td>
             </tr>
           </table>
-
           ${docSectionTitle('Datos Equipo de G.N.C.')}
           <table border="1" cellspacing="0" cellpadding="1" style="width:100%;border-collapse:collapse;font-size:6pt;table-layout:fixed;border-color:#000;">
-            <thead>
-              <tr style="background:#f1f5f9;">
-                <th style="width:18%;border:1px solid #000;">Elemento</th>
-                <th style="width:24%;border:1px solid #000;">Marca</th>
-                <th style="width:24%;border:1px solid #000;">Número</th>
-                <th style="width:34%;border:1px solid #000;">Observaciones</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${['Regulador','Cilindro 1','Cilindro 2'].map(el => {
-                const k = `gnc_${slug(el)}`;
-                return `<tr>
-                  <td style="border:1px solid #000;"><b>${el}</b></td>
-                  <td style="border:1px solid #000;">${v(k+'_marca')}</td>
-                  <td style="border:1px solid #000;">${v(k+'_num')}</td>
-                  <td style="border:1px solid #000;">${v(k+'_obs')}</td>
-                </tr>`;
-              }).join('')}
-            </tbody>
+            <thead><tr style="background:#f1f5f9;"><th style="width:18%;border:1px solid #000;">Elementos</th><th style="width:24%;border:1px solid #000;">Marca</th><th style="width:24%;border:1px solid #000;">Número</th><th style="width:34%;border:1px solid #000;">Observaciones</th></tr></thead>
+            <tbody>${['Regulador','Cilindro 1','Cilindro 2'].map(el => { const k = `gnc_${slug(el)}`; return `<tr><td style="border:1px solid #000;"><b>${el}</b></td><td style="border:1px solid #000;">${v(k+'_marca')}</td><td style="border:1px solid #000;">${v(k+'_num')}</td><td style="border:1px solid #000;">${v(k+'_obs')}</td></tr>`; }).join('')}</tbody>
           </table>
-
           ${docSectionTitle('Parte Interior')}
           <table style="width:100%;border-collapse:collapse;table-layout:fixed;">
             <tr>
@@ -1169,65 +1166,21 @@
               <td style="width:33.3%;vertical-align:top;padding-left:1.5pt;">${docCheckTable('ai3', AUTO_INT_3, d, 5.9)}</td>
             </tr>
           </table>
-
           ${docSectionTitle('Laterales Estado (B=Bueno | R=Regular | M=Malo)')}
           <table style="width:100%;border-collapse:collapse;table-layout:fixed;">
-            <tr>
-              ${AUTO_LATERALES.map((group, gi) => `
-                <td style="width:33.3%;vertical-align:top;padding:${gi===0?'0 1.5pt 0 0':(gi===2?'0 0 0 1.5pt':'0 1pt')};">
-                  <table border="1" cellspacing="0" cellpadding="1" style="width:100%;border-collapse:collapse;font-size:5.9pt;table-layout:fixed;border-color:#000;">
-                    <thead>
-                      <tr style="background:#f1f5f9;">
-                        <th style="width:10%;border:1px solid #000;">B</th>
-                        <th style="width:10%;border:1px solid #000;">R</th>
-                        <th style="width:10%;border:1px solid #000;">M</th>
-                        <th style="width:70%;text-align:left;border:1px solid #000;">Descripción</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      ${group.map(item => {
-                        const k = `lat_${gi}_${slug(item)}`;
-                        return `<tr>
-                          <td align="center" style="border:1px solid #000;font-weight:bold;">${d[k]==='B'?'X':''}</td>
-                          <td align="center" style="border:1px solid #000;font-weight:bold;">${d[k]==='R'?'X':''}</td>
-                          <td align="center" style="border:1px solid #000;font-weight:bold;">${d[k]==='M'?'X':''}</td>
-                          <td style="border:1px solid #000;padding:0.8pt 2pt;">${item}</td>
-                        </tr>`;
-                      }).join('')}
-                    </tbody>
-                  </table>
-                </td>
-              `).join('')}
-            </tr>
+            <tr>${AUTO_LATERALES.map((group, gi) => `
+              <td style="width:33.3%;vertical-align:top;padding:${gi===0?'0 1.5pt 0 0':(gi===2?'0 0 0 1.5pt':'0 1pt')};">
+                <table border="1" cellspacing="0" cellpadding="1" style="width:100%;border-collapse:collapse;font-size:5.9pt;table-layout:fixed;border-color:#000;">
+                  <thead><tr style="background:#f1f5f9;"><th style="width:10%;border:1px solid #000;">B</th><th style="width:10%;border:1px solid #000;">R</th><th style="width:10%;border:1px solid #000;">M</th><th style="width:70%;text-align:left;border:1px solid #000;">Descripción</th></tr></thead>
+                  <tbody>${group.map(item => { const k = `lat_${gi}_${slug(item)}`; return `<tr><td align="center" style="border:1px solid #000;font-weight:bold;">${d[k]==='B'?'X':''}</td><td align="center" style="border:1px solid #000;font-weight:bold;">${d[k]==='R'?'X':''}</td><td align="center" style="border:1px solid #000;font-weight:bold;">${d[k]==='M'?'X':''}</td><td style="border:1px solid #000;padding:0.8pt 2pt;">${item}</td></tr>`; }).join('')}</tbody>
+                </table>
+              </td>`).join('')}</tr>
           </table>
-
           ${docSectionTitle('Neumáticos')}
           <table border="1" cellspacing="0" cellpadding="1" style="width:100%;border-collapse:collapse;font-size:5.9pt;table-layout:fixed;border-color:#000;">
-            <thead>
-              <tr style="background:#f1f5f9;">
-                <th style="width:20%;border:1px solid #000;">Descripción</th>
-                <th style="width:12%;border:1px solid #000;">Taza</th>
-                <th style="width:18%;border:1px solid #000;">Llantas Tipo</th>
-                <th style="width:20%;border:1px solid #000;">Cubierta Marca</th>
-                <th style="width:15%;border:1px solid #000;">Estado</th>
-                <th style="width:15%;border:1px solid #000;">Medida</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${AUTO_RUEDAS.map(r => {
-                const k = `aru_${slug(r)}`;
-                return `<tr>
-                  <td style="border:1px solid #000;"><b>${r}</b></td>
-                  <td style="border:1px solid #000;">${v(k+'_taza')}</td>
-                  <td style="border:1px solid #000;">${v(k+'_llanta')}</td>
-                  <td style="border:1px solid #000;">${v(k+'_marca')}</td>
-                  <td style="border:1px solid #000;">${v(k+'_estado')}</td>
-                  <td style="border:1px solid #000;">${v(k+'_medida')}</td>
-                </tr>`;
-              }).join('')}
-            </tbody>
+            <thead><tr style="background:#f1f5f9;"><th style="width:20%;border:1px solid #000;">Descripción</th><th style="width:12%;border:1px solid #000;">Taza</th><th style="width:18%;border:1px solid #000;">Llantas Tipo</th><th style="width:20%;border:1px solid #000;">Cubierta Marca</th><th style="width:15%;border:1px solid #000;">Estado</th><th style="width:15%;border:1px solid #000;">Medida</th></tr></thead>
+            <tbody>${AUTO_RUEDAS.map(r => { const k = `aru_${slug(r)}`; return `<tr><td style="border:1px solid #000;"><b>${r}</b></td><td style="border:1px solid #000;">${v(k+'_taza')}</td><td style="border:1px solid #000;">${v(k+'_llanta')}</td><td style="border:1px solid #000;">${v(k+'_marca')}</td><td style="border:1px solid #000;">${v(k+'_estado')}</td><td style="border:1px solid #000;">${v(k+'_medida')}</td></tr>`; }).join('')}</tbody>
           </table>
-
           ${docSectionTitle('Parte Externa')}
           <table style="width:100%;border-collapse:collapse;table-layout:fixed;">
             <tr>
@@ -1236,47 +1189,24 @@
               <td style="width:33.3%;vertical-align:top;padding-left:1.5pt;">${docCheckTable('ae3', AUTO_EXT_3, d, 5.9)}</td>
             </tr>
           </table>
-
           <table style="width:100%;border-collapse:collapse;table-layout:fixed;margin-top:2pt;">
             <tr>
-              <td style="width:42%;vertical-align:top;padding-right:2pt;">
-                ${docSectionTitle('Accesorios')}
-                ${docCheckTable('acc', AUTO_ACCESORIOS, d, 5.9)}
-              </td>
-              <td style="width:58%;vertical-align:top;padding-left:2pt;">
-                ${docSectionTitle('Equipo de Audio')}
+              <td style="width:42%;vertical-align:top;padding-right:2pt;">${docSectionTitle('Accesorios')}${docCheckTable('acc', AUTO_ACCESORIOS, d, 5.9)}</td>
+              <td style="width:58%;vertical-align:top;padding-left:2pt;">${docSectionTitle('Equipo de Audio')}
                 <table border="1" cellspacing="0" cellpadding="1" style="width:100%;border-collapse:collapse;font-size:5.9pt;table-layout:fixed;border-color:#000;">
-                  <thead>
-                    <tr style="background:#f1f5f9;">
-                      <th style="width:44%;border:1px solid #000;">Descripción</th>
-                      <th style="width:28%;border:1px solid #000;">Marca</th>
-                      <th style="width:28%;border:1px solid #000;">Número</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    ${AUTO_AUDIO.map(a => {
-                      const k = `aud_${slug(a)}`;
-                      return `<tr>
-                        <td style="border:1px solid #000;">${a}</td>
-                        <td style="border:1px solid #000;">${v(k+'_marca')}</td>
-                        <td style="border:1px solid #000;">${v(k+'_num')}</td>
-                      </tr>`;
-                    }).join('')}
-                  </tbody>
+                  <thead><tr style="background:#f1f5f9;"><th style="width:44%;border:1px solid #000;">Descripción</th><th style="width:28%;border:1px solid #000;">Marca</th><th style="width:28%;border:1px solid #000;">Número</th></tr></thead>
+                  <tbody>${AUTO_AUDIO.map(a => { const k = `aud_${slug(a)}`; return `<tr><td style="border:1px solid #000;">${a}</td><td style="border:1px solid #000;">${v(k+'_marca')}</td><td style="border:1px solid #000;">${v(k+'_num')}</td></tr>`; }).join('')}</tbody>
                 </table>
               </td>
             </tr>
           </table>
-
-          ${docSectionTitle('Otras Novedades y Datos Judiciales')}
+          ${docSectionTitle('Otras Novedades y Otros Datos')}
           <table border="1" cellspacing="0" cellpadding="1.5" style="width:100%;border-collapse:collapse;font-size:6.2pt;table-layout:fixed;border-color:#000;">
+            <tr><td colspan="3" style="border:1px solid #000;min-height:18pt;"><b>OTRAS NOVEDADES:</b> ${v('otras_novedades')}</td></tr>
             <tr>
-              <td colspan="3" style="border:1px solid #000;min-height:18pt;"><b>OTRAS NOVEDADES:</b> ${v('otras_novedades')}</td>
-            </tr>
-            <tr>
-              <td style="width:33.3%;border:1px solid #000;"><b>SUMARIO N°:</b> ${v('sumario')}</td>
-              <td style="width:33.3%;border:1px solid #000;"><b>FISCALÍA:</b> ${v('fiscalia')}</td>
-              <td style="width:33.4%;border:1px solid #000;"><b>U. JUDICIAL:</b> ${v('unidad_judicial')}</td>
+              <td style="width:33.3%;border:1px solid #000;"><b>SUMARIO NRO.:</b> ${v('sumario')}</td>
+              <td style="width:33.3%;border:1px solid #000;"><b>FISCALÍA INTERVINIENTE:</b> ${v('fiscalia')}</td>
+              <td style="width:33.4%;border:1px solid #000;"><b>UNIDAD JUDICIAL:</b> ${v('unidad_judicial')}</td>
             </tr>
             <tr>
               <td style="border:1px solid #000;"><b>CAUSA:</b> ${v('causa')}</td>
@@ -1287,8 +1217,8 @@
               <td colspan="3" style="border:1px solid #000;padding-top:10pt;">
                 <table style="width:100%;border-collapse:collapse;">
                   <tr>
-                    <td style="width:50%;text-align:center;">................................................<br/><b>Quien Entrega:</b> ${v('entrega')}</td>
-                    <td style="width:50%;text-align:center;">................................................<br/><b>Quien Recibe:</b> ${v('recibe')}</td>
+                    <td style="width:50%;text-align:center;">................................................<br/><b>Firma Quien Entrega:</b> ${v('entrega')}<br/><b>DNI:</b> ${v('dni_entrega') || '........................'}</td>
+                    <td style="width:50%;text-align:center;">................................................<br/><b>Firma Quien Recibe:</b> ${v('recibe')}<br/><b>DNI:</b> ${v('dni_recibe') || '........................'}</td>
                   </tr>
                 </table>
               </td>
@@ -1297,7 +1227,7 @@
         </div>`;
     }
 
-    function buildMotoPageHtml(d, v) {
+    function buildMotoInvPageHtml(d, v) {
       return `
         <div class="print-page" style="font-family:Calibri,Arial,sans-serif;color:#000;width:100%;">
           <div style="border:1.5px solid #000;background:#e2e8f0;text-align:center;padding:3pt;margin-bottom:4pt;">
@@ -1306,19 +1236,21 @@
           </div>
           <table border="1" cellspacing="0" cellpadding="2.5" style="width:100%;border-collapse:collapse;font-size:7.6pt;table-layout:fixed;border-color:#000;margin-bottom:4pt;">
             <tr>
-              <td style="width:25%;border:1px solid #000;"><b>MARCA:</b> ${v('marca')}</td>
-              <td style="width:25%;border:1px solid #000;"><b>MODELO:</b> ${v('modelo')}</td>
-              <td style="width:25%;border:1px solid #000;"><b>TIPO:</b> ${v('vehiculo_tipo')}</td>
-              <td style="width:25%;border:1px solid #000;"><b>DOMINIO:</b> ${v('dominio')}</td>
+              <td style="width:33.3%;border:1px solid #000;"><b>MARCA:</b> ${v('marca')}</td>
+              <td style="width:33.3%;border:1px solid #000;"><b>MODELO:</b> ${v('modelo')}</td>
+              <td style="width:33.4%;border:1px solid #000;"><b>TIPO:</b> ${v('vehiculo_tipo') || 'MOTOCICLETA'}</td>
             </tr>
             <tr>
+              <td style="border:1px solid #000;"><b>DOMINIO:</b> ${v('dominio')}</td>
               <td style="border:1px solid #000;"><b>COLOR:</b> ${v('color')}</td>
-              <td style="border:1px solid #000;"><b>MARCHA / REM.:</b> ${v('marcha_remolcado')}</td>
+              <td style="border:1px solid #000;"><b>REMOLCADO / EN MARCHA:</b> ${v('marcha_remolcado')}</td>
+            </tr>
+            <tr>
               <td style="border:1px solid #000;"><b>MOTOR N°:</b> ${v('motor')}</td>
               <td style="border:1px solid #000;"><b>BASTIDOR:</b> ${v('bastidor')}</td>
+              <td style="border:1px solid #000;"><b>ESTADO:</b> ${v('estado_general')}</td>
             </tr>
             <tr>
-              <td style="border:1px solid #000;"><b>ESTADO:</b> ${v('estado_general')}</td>
               <td style="border:1px solid #000;"><b>SUMARIO N°:</b> ${v('sumario')}</td>
               <td style="border:1px solid #000;"><b>CAUSA:</b> ${v('causa')}</td>
               <td style="border:1px solid #000;"><b>MAG. INTVTE.:</b> ${v('magistrado')}</td>
@@ -1332,33 +1264,17 @@
             </tr>
           </table>
           ${docSectionTitle('Neumáticos')}
-          <table border="1" cellspacing="0" cellpadding="2.5" style="width:100%;border-collapse:collapse;font-size:7.2pt;table-layout:fixed;border-color:#000;">
-            <thead>
-              <tr style="background:#f1f5f9;">
-                <th style="width:20%;border:1px solid #000;">Descripción</th>
-                <th style="width:20%;border:1px solid #000;">Llantas Tipo</th>
-                <th style="width:20%;border:1px solid #000;">Marca Cubiertas</th>
-                <th style="width:20%;border:1px solid #000;">Estado</th>
-                <th style="width:20%;border:1px solid #000;">Medida</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${['Rueda Delantera','Rueda Trasera'].map(r => {
-                const k = `mru_${slug(r)}`;
-                return `<tr>
-                  <td style="border:1px solid #000;"><b>${r}</b></td>
-                  <td style="border:1px solid #000;">${v(k+'_llanta')}</td>
-                  <td style="border:1px solid #000;">${v(k+'_marca')}</td>
-                  <td style="border:1px solid #000;">${v(k+'_estado')}</td>
-                  <td style="border:1px solid #000;">${v(k+'_medida')}</td>
-                </tr>`;
-              }).join('')}
-            </tbody>
+          <table border="1" cellspacing="0" cellpadding="2.5" style="width:100%;border-collapse:collapse;font-size:7.2pt;table-layout:fixed;border-color:#000;margin-bottom:4pt;">
+            <thead><tr style="background:#f1f5f9;"><th style="width:20%;border:1px solid #000;">Descripción</th><th style="width:20%;border:1px solid #000;">Llantas Tipo</th><th style="width:20%;border:1px solid #000;">Marca Cubiertas</th><th style="width:20%;border:1px solid #000;">Estado</th><th style="width:20%;border:1px solid #000;">Medida</th></tr></thead>
+            <tbody>${['Rueda Delantera','Rueda Trasera'].map(r => { const k = `mru_${slug(r)}`; return `<tr><td style="border:1px solid #000;"><b>${r}</b></td><td style="border:1px solid #000;">${v(k+'_llanta')}</td><td style="border:1px solid #000;">${v(k+'_marca')}</td><td style="border:1px solid #000;">${v(k+'_estado')}</td><td style="border:1px solid #000;">${v(k+'_medida')}</td></tr>`; }).join('')}</tbody>
           </table>
-          <table style="width:100%;border-collapse:collapse;margin-top:34pt;">
+          <table border="1" cellspacing="0" cellpadding="4" style="width:100%;border-collapse:collapse;font-size:7.5pt;border-color:#000;">
+            <tr><td style="border:1px solid #000;height:36pt;vertical-align:top;"><b>OBSERVACIONES:</b> ${v('otras_novedades')}</td></tr>
+          </table>
+          <table style="width:100%;border-collapse:collapse;margin-top:26pt;">
             <tr>
-              <td style="width:50%;text-align:center;font-size:8.5pt;">................................................<br/><b>Firma y Aclaración — Entrega</b></td>
-              <td style="width:50%;text-align:center;font-size:8.5pt;">................................................<br/><b>Firma y Aclaración — Recibe</b></td>
+              <td style="width:50%;text-align:center;font-size:8.5pt;">................................................<br/><b>Firma Quien Entrega:</b> ${v('entrega')}<br/><b>DNI:</b> ${v('dni_entrega') || '........................'}</td>
+              <td style="width:50%;text-align:center;font-size:8.5pt;">................................................<br/><b>Firma Quien Recibe:</b> ${v('recibe')}<br/><b>DNI:</b> ${v('dni_recibe') || '........................'}</td>
             </tr>
           </table>
         </div>`;
@@ -1381,9 +1297,7 @@
               <td style="border:1px solid #000;"><b>FECHA:</b> ${v('fecha_documento')}</td>
               <td style="border:1px solid #000;"><b>SUMARIANTE:</b> ${v('sumariante')}</td>
             </tr>
-            <tr style="background:#e2e8f0;">
-              <th colspan="2" style="text-align:center;font-size:9.5pt;border:1px solid #000;padding:4pt;">DATOS DEL VEHÍCULO</th>
-            </tr>
+            <tr style="background:#e2e8f0;"><th colspan="2" style="text-align:center;font-size:9.5pt;border:1px solid #000;padding:4pt;">DATOS DEL VEHÍCULO</th></tr>
             <tr>
               <td style="border:1px solid #000;"><b>MODELO:</b> ${v('modelo')}</td>
               <td style="border:1px solid #000;"><b>DOMINIO:</b> ${v('dominio')}</td>
@@ -1396,9 +1310,7 @@
               <td style="border:1px solid #000;"><b>COLOR:</b> ${v('color')}</td>
               <td style="border:1px solid #000;"><b>FECHA DEL SECUESTRO:</b> ${v('fecha_secuestro')}</td>
             </tr>
-            <tr style="background:#e2e8f0;">
-              <th colspan="2" style="text-align:center;font-size:9.5pt;border:1px solid #000;padding:4pt;">VERIFICACIÓN Y ACTUACIONES</th>
-            </tr>
+            <tr style="background:#e2e8f0;"><th colspan="2" style="text-align:center;font-size:9.5pt;border:1px solid #000;padding:4pt;">VERIFICACIÓN Y ACTUACIONES</th></tr>
             <tr>
               <td style="border:1px solid #000;"><b>INFORME TÉCNICO NUMÉRICO:</b> ${v('informe_tecnico')}</td>
               <td style="border:1px solid #000;"><b>REVENIDO QUÍMICO:</b> ${v('revenido_quimico')}</td>
@@ -1411,7 +1323,7 @@
               <td style="border:1px solid #000;"><b>COMISARÍA QUE TRASLADA:</b> ${v('comisaria_traslada')}</td>
             </tr>
             <tr>
-              <td colspan="2" style="border:1px solid #000;height:68pt;vertical-align:top;"><b>OBSERVACIONES GENERALES:</b><br/>${v('observaciones')}</td>
+              <td colspan="2" style="border:1px solid #000;height:68pt;vertical-align:top;"><b>OBSERVACIONES:</b><br/>${v('observaciones')}</td>
             </tr>
           </table>
           <table style="width:100%;border-collapse:collapse;margin-top:42pt;">
@@ -1423,51 +1335,148 @@
         </div>`;
     }
 
-    function buildNotaPageHtml(d, v) {
-      const chasisVal = v('cuadro_nro') || v('bastidor') || v('chasis');
+    function buildAutoNotaPageHtml(d, v) {
+      const unidadNota = v('unidad_nota') || v('unidad_judicial') || '……………';
+      const ayte = v('ayudante_fiscal') || '………………………………';
+      const jefe = v('jefe_dependencia') || 'CRIO. TEC. SUP. GONZALO FURLAN';
       return `
-        <div class="print-page" style="font-family:Calibri,Arial,sans-serif;font-size:11.5pt;line-height:1.65;color:#000;width:100%;max-width:190mm;margin:0 auto;padding:10mm 8mm;">
-          <div style="text-align:right;font-weight:bold;margin-bottom:14pt;">
-            CÓRDOBA, ${v('dia')||'____'} de ${v('mes')||'____________'} de 2026
-          </div>
-          <div style="text-align:right;text-decoration:underline;font-weight:bold;margin-bottom:20pt;">
-            OBJETO: SOLICITAR
-          </div>
-          <div style="font-weight:bold;margin-bottom:18pt;">
-            SEÑOR JEFE DEPÓSITO JUDICIAL N°2<br/>
-            S__________/__________D
-          </div>
-          <p style="text-align:justify;margin-bottom:12pt;text-indent:16pt;">
-            1. Por la presente me dirijo a Ud. a los fines de <b>SOLICITAR</b>, quiera tener a bien y por su intermedio ante quien corresponda autorice el <b>INGRESO</b> en calidad de secuestro a su depósito detallando el mismo:
+        <div class="print-page" style="font-family:Calibri,Arial,sans-serif;font-size:11pt;line-height:1.55;color:#000;width:100%;max-width:190mm;margin:0 auto;padding:8mm 6mm;">
+          <table style="width:100%;border-collapse:collapse;margin-bottom:10pt;">
+            <tr>
+              <td style="width:26%;border:1.5px solid #000;padding:6pt;text-align:center;vertical-align:middle;font-size:8pt;font-weight:bold;">
+                POLICÍA DE CÓRDOBA<br/>DEPÓSITO DISTRITO XII
+              </td>
+              <td style="width:74%;vertical-align:top;padding-left:10pt;">
+                <div style="text-align:right;font-weight:bold;margin-bottom:8pt;">
+                  CÓRDOBA, ${v('dia')||'____'} de ${v('mes')||'____________'} de 2026
+                </div>
+                <div style="text-align:right;text-decoration:underline;font-weight:bold;margin-bottom:12pt;">
+                  OBJETO: SOLICITAR
+                </div>
+                <div style="font-weight:bold;">
+                  SEÑOR JEFE DE DEPÓSITO JUDICIAL N° 2<br/>
+                  S _______/___________D
+                </div>
+              </td>
+            </tr>
+          </table>
+          <p style="text-align:justify;margin-bottom:10pt;">
+            <b>1.</b> Por la presente me dirijo a Ud. a los fines de <b>SOLICITAR</b>, quiera tener a bien y por su intermedio ante quien corresponda autorice el <b>INGRESO</b> al Depósito a su cargo del <b>VEHÍCULO</b> que a continuación se detalla, el cual se encontraba alojado en esta Dependencia.
           </p>
-          <table border="1" cellspacing="0" cellpadding="6" style="width:92%;margin:0 auto 14pt;border-collapse:collapse;font-size:10.5pt;border-color:#000;">
+          <table border="1" cellspacing="0" cellpadding="5" style="width:100%;border-collapse:collapse;font-size:10pt;border-color:#000;margin-bottom:12pt;">
             <tr style="background:#f1f5f9;">
-              <td colspan="2" style="border:1px solid #000;"><b>N° DE SUMARIO:</b> ${v('sumario')}</td>
+              <td colspan="2" style="border:1px solid #000;"><b>SUMARIO:</b> ${v('sumario')}</td>
+            </tr>
+            <tr style="background:#e2e8f0;">
+              <th colspan="2" style="text-align:left;border:1px solid #000;padding:4pt 5pt;">DATOS DEL VEHÍCULO: AUTOMÓVIL</th>
             </tr>
             <tr>
               <td style="width:50%;border:1px solid #000;"><b>MARCA:</b> ${v('marca')}</td>
               <td style="width:50%;border:1px solid #000;"><b>MODELO:</b> ${v('modelo')}</td>
             </tr>
             <tr>
+              <td style="border:1px solid #000;"><b>DOMINIO:</b> ${v('dominio')}</td>
               <td style="border:1px solid #000;"><b>COLOR:</b> ${v('color')}</td>
-              <td style="border:1px solid #000;"><b>CHASIS / CUADRO N°:</b> ${chasisVal}</td>
+            </tr>
+            <tr>
+              <td style="border:1px solid #000;"><b>MOTOR:</b> ${v('motor')}</td>
+              <td style="border:1px solid #000;"><b>CHASIS:</b> ${v('chasis')}</td>
             </tr>
           </table>
-          <p style="text-align:justify;margin-bottom:12pt;text-indent:16pt;">
-            2. Cabe aclarar que el Ayte. Fiscal de la Unidad Judicial <b>${v('unidad_judicial')}</b> (Ayudante Fiscal: <b>${v('ayudante_fiscal')}</b>) no firmó dicho oficio ante la premura del caso.
+          <p style="text-align:justify;margin-bottom:10pt;">
+            <b>2.</b> Asimismo se hace constar que el rodado referido se encontraba alojado en esta Dependencia bajo las actuaciones sumariales precedentemente mencionadas. La presente solicitud se formula en virtud que el Ayte. Fiscal <b>${ayte}</b> perteneciente a la Unidad Judicial <b>${unidadNota}</b> se niega a suscribir el oficio judicial con el encabezado al Potrero del Estado, motivo por el cual se solicita se autorice el ingreso del vehículo a ese Depósito. Motiva lo peticionado el hecho que esta Dependencia no cuenta con espacio físico suficiente para el alojamiento del rodado, resultando necesario su traslado a ese Depósito a fin de garantizar su adecuada guarda y conservación.
           </p>
-          <p style="text-align:justify;margin-bottom:44pt;text-indent:16pt;">
-            3.- A su conocimiento y demás efectos que estime corresponder.
+          <p style="text-align:justify;margin-bottom:32pt;">
+            <b>3.-</b> A su conocimiento y demás efectos que estime corresponder.
           </p>
-          <table style="width:100%;border-collapse:collapse;margin-top:40pt;">
+          <table style="width:100%;border-collapse:collapse;">
             <tr>
-              <td style="width:50%;text-align:center;vertical-align:bottom;font-size:9.5pt;">
-                ....................................................<br/>
-                <b>Firma y Aclaración</b>
+              <td style="width:35%;vertical-align:top;">
+                <table border="1" cellspacing="0" cellpadding="3" style="border-collapse:collapse;font-size:8.5pt;border-color:#000;">
+                  <tr><td style="width:28px;font-weight:bold;">E</td><td style="width:90px;">m.j.a</td></tr>
+                  <tr><td style="font-weight:bold;">R</td><td>m.j.a</td></tr>
+                  <tr><td style="font-weight:bold;">C</td><td>g.f</td></tr>
+                  <tr><td style="font-weight:bold;">A</td><td>g.f</td></tr>
+                </table>
+                <div style="font-size:8pt;margin-top:4pt;"><b>Dep Dtto XII</b></div>
               </td>
-              <td style="width:50%;text-align:center;vertical-align:bottom;font-size:9.5pt;">
+              <td style="width:65%;text-align:center;vertical-align:bottom;font-size:9.5pt;">
                 ....................................................<br/>
-                <b>Sello / Jerarquía</b>
+                <b>${jefe}</b><br/>
+                JEFE DE DEPENDENCIA
+              </td>
+            </tr>
+          </table>
+        </div>`;
+    }
+
+    function buildMotoNotaPageHtml(d, v) {
+      const unidadNota = v('unidad_nota') || v('unidad_judicial') || '………………………………';
+      const cuadroVal = v('cuadro_nro') || v('bastidor') || v('chasis');
+      return `
+        <div class="print-page" style="font-family:Calibri,Arial,sans-serif;font-size:11pt;line-height:1.55;color:#000;width:100%;max-width:190mm;margin:0 auto;padding:8mm 6mm;">
+          <table style="width:100%;border-collapse:collapse;margin-bottom:10pt;">
+            <tr>
+              <td style="width:26%;border:1.5px solid #000;padding:6pt;text-align:center;vertical-align:middle;font-size:8pt;font-weight:bold;">
+                POLICÍA DE CÓRDOBA<br/>DEPÓSITO DISTRITO XII
+              </td>
+              <td style="width:74%;vertical-align:top;padding-left:10pt;">
+                <div style="text-align:right;font-weight:bold;margin-bottom:8pt;">
+                  CÓRDOBA, ${v('dia')||'……'} de ${v('mes')||'……………'} de 2026
+                </div>
+                <div style="text-align:right;text-decoration:underline;font-weight:bold;margin-bottom:12pt;">
+                  OBJETO: SOLICITAR
+                </div>
+                <div style="font-weight:bold;">
+                  SEÑOR JEFE DEPÓSITO JUDICIAL N° 2<br/>
+                  S _______/___________D
+                </div>
+              </td>
+            </tr>
+          </table>
+          <p style="text-align:justify;margin-bottom:10pt;">
+            <b>1.</b> Por la presente me dirijo a Ud. a los fines de <b>SOLICITAR</b>, quiera tener a bien y por su intermedio ante quien corresponda autorice el <b>INGRESO</b> de UN (01) MOTOCICLETA en calidad secuestro a su depósito detallando el mismo:
+          </p>
+          <table border="1" cellspacing="0" cellpadding="5" style="width:100%;border-collapse:collapse;font-size:10pt;border-color:#000;margin-bottom:12pt;">
+            <tr style="background:#f1f5f9;">
+              <td colspan="2" style="border:1px solid #000;"><b>N° DE SUMARIO:</b> ${v('sumario')}</td>
+            </tr>
+            <tr style="background:#e2e8f0;">
+              <th colspan="2" style="text-align:left;border:1px solid #000;padding:4pt 5pt;">DATOS DEL VEHÍCULO: MOTOCICLETA</th>
+            </tr>
+            <tr>
+              <td style="width:50%;border:1px solid #000;"><b>MARCA:</b> ${v('marca')}</td>
+              <td style="width:50%;border:1px solid #000;"><b>MODELO:</b> ${v('modelo')}</td>
+            </tr>
+            <tr>
+              <td style="border:1px solid #000;"><b>DOMINIO:</b> ${v('dominio')}</td>
+              <td style="border:1px solid #000;"><b>COLOR:</b> ${v('color')}</td>
+            </tr>
+            <tr>
+              <td style="border:1px solid #000;"><b>MOTOR:</b> ${v('motor')}</td>
+              <td style="border:1px solid #000;"><b>CUADRO N°:</b> ${cuadroVal}</td>
+            </tr>
+          </table>
+          <p style="text-align:justify;margin-bottom:10pt;">
+            <b>2.</b> Cabe aclarar que el Ayte Fiscal de la Unidad <b>${unidadNota}</b> no firmo dicho oficio ante la premura del caso, así mismo lo solicitado es en virtud que en esta Dependencia a mi cargo NO contamos con espacio físico para mantener el alojamiento por un periodo prolongado, por tal motivo se arbitran los medios de movilidad necesarios para el correcto traslado.
+          </p>
+          <p style="text-align:justify;margin-bottom:32pt;">
+            <b>3.-</b> A su conocimiento y demás efectos que estime corresponder.
+          </p>
+          <table style="width:100%;border-collapse:collapse;">
+            <tr>
+              <td style="width:35%;vertical-align:top;">
+                <table border="1" cellspacing="0" cellpadding="3" style="border-collapse:collapse;font-size:8.5pt;border-color:#000;">
+                  <tr><td style="width:28px;font-weight:bold;">E</td><td style="width:90px;"></td></tr>
+                  <tr><td style="font-weight:bold;">R</td><td></td></tr>
+                  <tr><td style="font-weight:bold;">C</td><td></td></tr>
+                  <tr><td style="font-weight:bold;">A</td><td></td></tr>
+                </table>
+                <div style="font-size:8pt;margin-top:4pt;"><b>Dep Dtto XII</b></div>
+              </td>
+              <td style="width:65%;text-align:center;vertical-align:bottom;font-size:9.5pt;">
+                ....................................................<br/>
+                <b>JEFE DE DEPENDENCIA</b>
               </td>
             </tr>
           </table>
@@ -1478,8 +1487,10 @@
       const d = rec.data || {};
       const v = k => escapeHtml(d[k] || '');
       const br = `<br clear="all" class="page-break" style="page-break-before:always;mso-special-character:line-break;" />`;
-      const invPage = rec.type === 'moto' ? buildMotoPageHtml(d, v) : buildAutoPageHtml(d, v);
-      return invPage + br + buildAnexoPageHtml(d, v) + br + buildNotaPageHtml(d, v);
+      if (rec.type === 'moto') {
+        return buildMotoInvPageHtml(d, v) + br + buildAnexoPageHtml(d, v) + br + buildMotoNotaPageHtml(d, v);
+      }
+      return buildAutoInvPageHtml(d, v) + br + buildAnexoPageHtml(d, v) + br + buildAutoNotaPageHtml(d, v);
     }
 
     function exportToWord(id) {
